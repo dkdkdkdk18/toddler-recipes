@@ -932,6 +932,7 @@ body {
       <button class="chip" data-cat="국·찌개" type="button">국·찌개</button>
       <button class="chip" data-cat="반찬" type="button">반찬</button>
       <button class="chip" data-cat="면·간식" type="button">면·간식</button>
+      <button class="chip" data-src="ig" id="srcChip" type="button">또또네 이유식만</button>
     </div>
   </div>
 
@@ -1037,6 +1038,7 @@ const RECIPES = [{"id": "6997875", "num": 1, "title": "소고기 규동 덮밥",
 const state = {
   status: 'all',
   cat: '',
+  src: '',
   q: '',
   sort: 'asc',
   openId: null
@@ -1125,6 +1127,7 @@ function getFiltered() {
     if (state.status === 'todo' && isDone(r.id)) return false;
     if (state.status === 'done' && !isDone(r.id)) return false;
     if (state.cat && r.cat !== state.cat) return false;
+    if (state.src === 'ig' && String(r.url || '').indexOf('instagram.com') === -1) return false;
     if (q && !recipeHay(r).includes(q)) return false;
     return true;
   });
@@ -1148,6 +1151,8 @@ function updateStats() {
   const sub = document.getElementById('subtitle');
   if (sub) {
     const igCount = RECIPES.filter(r => (r.source || '').indexOf('또또네') !== -1).length;
+    const srcChip = document.getElementById('srcChip');
+    if (srcChip) srcChip.textContent = `또또네 이유식만 ${igCount}`;
     const mkCount = BASE_COUNT - igCount;
     const added = total - BASE_COUNT;
     sub.textContent = `12~24개월 · 만개의레시피 ${mkCount}개 + 또또네 이유식 ${igCount}개` + (added > 0 ? ` (직접 추가 ${added}개 포함)` : '');
@@ -1488,6 +1493,9 @@ document.getElementById('statusChips').addEventListener('click', e => {
     document.querySelectorAll('#statusChips .chip[data-cat]').forEach(c => {
       c.classList.toggle('active', c.dataset.cat === state.cat);
     });
+  } else if (chip.dataset.src) {
+    state.src = state.src ? '' : chip.dataset.src;
+    chip.classList.toggle('active', !!state.src);
   }
   render();
 });
