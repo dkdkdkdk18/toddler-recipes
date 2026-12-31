@@ -1,0 +1,1571 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>우진이 유아식</title>
+<meta name="theme-color" content="#FBF7F2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="우진이 유아식">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icons/icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root {
+  --ground: #FBF7F2;
+  --card: #FFFFFF;
+  --fill: #F5EEE6;
+  --text: #1B1A18;
+  --quiet: #6B655D;
+  --faint: #8A8177;
+  --key: #2A2521;
+  --on-key: #FFF9F3;
+  --accent: #C05621;
+  --on-accent: #FFFFFF;
+  --accent-soft: rgba(192, 86, 33, 0.12);
+  --red: #E03131;
+  --red-soft: rgba(224, 49, 49, 0.12);
+  --green: #2B8A3E;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #14120F;
+    --card: #1E1B18;
+    --fill: rgba(255,255,255,.08);
+    --text: #F6F2EC;
+    --quiet: #BDB5AA;
+    --faint: #8F8579;
+    --key: #F6F2EC;
+    --on-key: #14120F;
+    --accent: #E8863F;
+    --on-accent: #1A1208;
+    --accent-soft: rgba(232, 134, 63, 0.18);
+    --red: #FF6B6B;
+    --red-soft: rgba(255, 107, 107, 0.18);
+  }
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  padding: 16px 14px calc(28px + env(safe-area-inset-bottom));
+}
+.wrap {
+  max-width: 820px;
+  margin: 0 auto;
+}
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 0 2px;
+}
+.title-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin: -6px 0 -4px -4px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.title-btn:active {
+  background: var(--fill);
+}
+.title-btn h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.title-edit-hint {
+  font-size: 14px;
+  color: var(--faint);
+  line-height: 1;
+}
+.name-editor {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--card);
+}
+.name-editor[hidden] {
+  display: none;
+}
+.name-input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--fill);
+  color: var(--text);
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+}
+.name-input::placeholder {
+  color: var(--faint);
+}
+.name-btn {
+  height: 44px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.name-btn-save {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.name-btn-reset {
+  background: var(--fill);
+  color: var(--quiet);
+}
+.subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--quiet);
+}
+.stat {
+  text-align: right;
+  flex-shrink: 0;
+}
+.stat-num {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.stat-num span {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--quiet);
+}
+.stat-label {
+  font-size: 11px;
+  color: var(--quiet);
+  margin-top: 2px;
+}
+.progress-track {
+  height: 5px;
+  background: var(--fill);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 200ms ease-out;
+}
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.search-row {
+  display: flex;
+  gap: 8px;
+}
+.search-input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  appearance: none;
+}
+.search-input::placeholder {
+  color: var(--faint);
+}
+.search-input:focus {
+  box-shadow: 0 0 0 2px var(--key);
+}
+.icon-btn {
+  height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: transform 120ms ease-out;
+  white-space: nowrap;
+}
+.icon-btn:active { transform: scale(.96); }
+.chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+  min-width: 0;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  height: 36px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--quiet);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out;
+}
+.chip:active { transform: scale(.96); }
+.chip.active {
+  background: var(--key);
+  color: var(--on-key);
+}
+.chip.red-active {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (min-width: 620px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+.tile {
+  background: var(--card);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  position: relative;
+}
+.tile-media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: var(--fill);
+  overflow: hidden;
+  cursor: pointer;
+}
+.tile-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 160ms ease-out, filter 160ms ease-out;
+}
+.tile.done .tile-media img {
+  opacity: 0.42;
+  filter: grayscale(0.55);
+}
+.x-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.86);
+  transition: opacity 140ms ease-out, transform 140ms ease-out;
+}
+.tile.done .x-overlay {
+  opacity: 1;
+  transform: scale(1);
+}
+.x-overlay svg {
+  width: 68%;
+  height: 68%;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,.22));
+}
+.num-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background: rgba(17,18,20,0.72);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 6px;
+  line-height: 1.3;
+  pointer-events: none;
+}
+.x-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  padding: 6px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  cursor: pointer;
+  z-index: 2;
+}
+.x-btn-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.88);
+  color: #111214;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 1px 4px rgba(0,0,0,.18);
+  transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out;
+}
+.x-btn:active .x-btn-dot { transform: scale(0.9); }
+.tile.done .x-btn-dot {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.tile-info {
+  padding: 7px 8px 9px;
+  cursor: pointer;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2px;
+}
+.tile-title {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.tile.done .tile-title {
+  color: var(--quiet);
+  text-decoration: line-through;
+}
+.tile-cat {
+  font-size: 11px;
+  color: var(--quiet);
+}
+.empty {
+  text-align: center;
+  padding: 40px 16px;
+  color: var(--quiet);
+  font-size: 14px;
+  grid-column: 1 / -1;
+}
+.note-card {
+  margin-top: 16px;
+  background: var(--card);
+  border-radius: 16px;
+  padding: 14px 16px;
+  font-size: 13px;
+  color: var(--quiet);
+  line-height: 1.55;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.note-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text);
+}
+.note-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.note-list b { color: var(--text); }
+
+/* Detail Sheet */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.48);
+  z-index: 40;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease-out;
+}
+.backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 90vh;
+  background: var(--card);
+  border-radius: 22px 22px 0 0;
+  z-index: 50;
+  transform: translateY(102%);
+  transition: transform 220ms cubic-bezier(.22,.8,.28,1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 -8px 28px rgba(0,0,0,.18);
+}
+@media (min-width: 680px) {
+  .sheet {
+    left: 50%;
+    right: auto;
+    bottom: 24px;
+    width: min(560px, calc(100vw - 32px));
+    max-height: 86vh;
+    border-radius: 22px;
+    transform: translate(-50%, 110%);
+  }
+  .sheet.open {
+    transform: translate(-50%, 0);
+  }
+}
+.sheet.open {
+  transform: translateY(0);
+}
+@media (min-width: 680px) {
+  .sheet.open {
+    transform: translate(-50%, 0);
+  }
+}
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px 10px 18px;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.sheet-head-meta {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--quiet);
+}
+.sheet-close {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sheet-close:active { transform: scale(.94); }
+.sheet-body {
+  overflow-y: auto;
+  padding: 0 18px calc(24px + env(safe-area-inset-bottom));
+  -webkit-overflow-scrolling: touch;
+}
+.sheet-hero {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 260px;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+  background: var(--fill);
+  margin-bottom: 12px;
+}
+.sheet-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.age-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.sheet-cat {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--quiet);
+}
+.sheet-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.sheet-intro {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--quiet);
+  line-height: 1.5;
+  white-space: pre-line;
+}
+.sheet-actions {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0 14px;
+}
+.done-toggle {
+  flex: 1;
+  height: 46px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--key);
+  color: var(--on-key);
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.done-toggle.is-done {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.done-toggle:active { transform: scale(.97); }
+.source-link {
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+.source-link:active { transform: scale(.97); }
+.guide-box {
+  background: var(--fill);
+  border-radius: 16px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+}
+.guide-title {
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.guide-foot {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--quiet);
+  line-height: 1.5;
+}
+.sec {
+  margin-top: 18px;
+}
+.sec h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 800;
+}
+.ing-group-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--quiet);
+  margin: 10px 0 4px;
+}
+.ing-list {
+  margin: 0;
+  padding: 10px 14px;
+  background: var(--fill);
+  border-radius: 14px;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.step-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.step-item {
+  font-size: 15px;
+  line-height: 1.55;
+  background: var(--fill);
+  border-radius: 12px;
+  padding: 11px 13px;
+}
+.tip-list {
+  margin: 0;
+  padding: 0 0 0 17px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.source-line {
+  font-size: 13px;
+  color: var(--quiet);
+  line-height: 1.5;
+}
+
+/* 직접 추가 레시피 · 플레이스홀더 · 에디터 */
+.add-btn {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.add-btn:active { transform: scale(.96); }
+.tile-ph {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+  text-align: center;
+  background: linear-gradient(145deg, var(--fill), var(--accent-soft));
+  color: var(--quiet);
+  transition: opacity 160ms ease-out, filter 160ms ease-out;
+}
+.tile.done .tile-ph { opacity: 0.42; filter: grayscale(0.55); }
+.tile-ph-cat {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--accent);
+  background: var(--card);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.tile-ph-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.sheet-hero-ph {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(145deg, var(--fill), var(--accent-soft));
+}
+.sheet-hero-ph .tile-ph-cat { font-size: 13px; padding: 4px 12px; }
+.sheet-hero-ph .tile-ph-title { font-size: 16px; padding: 0 16px; }
+.custom-actions {
+  display: flex;
+  gap: 8px;
+  margin: -4px 0 14px;
+}
+.custom-btn {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.custom-btn:active { transform: scale(.97); }
+.custom-btn.danger {
+  background: var(--red-soft);
+  color: var(--red);
+}
+.delete-confirm {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--quiet);
+}
+.delete-confirm span { flex: 1; min-width: 0; }
+
+.editor-backdrop { z-index: 60; }
+.editor-sheet { z-index: 70; }
+.field {
+  margin-bottom: 14px;
+}
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+.field .opt {
+  font-weight: 600;
+  color: var(--faint);
+  font-size: 12px;
+}
+.field input[type="text"],
+.field input[type="url"],
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 12px;
+  background-color: var(--fill);
+  color: var(--text);
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.field select {
+  background-image: linear-gradient(45deg, transparent 50%, var(--quiet) 50%), linear-gradient(135deg, var(--quiet) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 19px, calc(100% - 13px) 19px;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 34px;
+}
+.field textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  box-shadow: 0 0 0 2px var(--key);
+}
+.field input::placeholder, .field textarea::placeholder { color: var(--faint); }
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.photo-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.field .photo-pick {
+  flex: 1;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.photo-pick input { display: none; }
+.photo-prev {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  object-fit: cover;
+  display: none;
+  background: var(--fill);
+}
+.photo-prev.has { display: block; }
+.photo-clear {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  display: none;
+}
+.photo-clear.has { display: inline-flex; align-items: center; }
+.editor-error {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: var(--red);
+  font-weight: 700;
+  min-height: 18px;
+}
+.editor-actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: 8px;
+  padding: 10px 0 calc(8px + env(safe-area-inset-bottom));
+  background: var(--card);
+}
+.editor-btn {
+  flex: 1;
+  min-height: 46px;
+  border: 0;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+.editor-btn-cancel { background: var(--fill); color: var(--quiet); }
+.editor-btn-save { background: var(--accent); color: var(--on-accent); }
+.editor-btn:active { transform: scale(.97); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="header">
+    <div class="title-group">
+      <button type="button" class="title-btn" id="titleBtn" aria-expanded="false" aria-controls="nameEditor">
+        <h1 id="appTitle">우진이 유아식</h1>
+        <span class="title-edit-hint" aria-hidden="true">✎</span>
+      </button>
+      <p class="subtitle" id="subtitle">12~24개월 · 만개의레시피 레시피 60개</p>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="statNum">0 <span>/ 60</span></div>
+      <div class="stat-label">해봄 (X)</div>
+    </div>
+  </header>
+
+  <form class="name-editor" id="nameEditor" hidden>
+    <input id="nameInput" class="name-input" type="text" maxlength="16" placeholder="아기 이름 (예: 우진이, 하윤)" autocomplete="off">
+    <button type="button" class="name-btn name-btn-reset" id="nameReset">기본으로</button>
+    <button type="submit" class="name-btn name-btn-save">저장</button>
+  </form>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="controls">
+    <div class="search-row">
+      <input id="searchInput" class="search-input" type="search" placeholder="메뉴나 재료 검색 (예: 애호박, 소고기, 두부)" autocomplete="off">
+      <button id="sortBtn" class="icon-btn" type="button">추천순</button>
+      <button id="addBtn" class="icon-btn add-btn" type="button" aria-label="레시피 추가">+ 추가</button>
+    </div>
+    <div class="chips" id="statusChips">
+      <button class="chip active" data-status="all" type="button">전체 60</button>
+      <button class="chip" data-status="todo" type="button">안 해봄</button>
+      <button class="chip" data-status="done" type="button">해봄 X</button>
+      <button class="chip" data-cat="밥·덮밥" type="button">밥·덮밥</button>
+      <button class="chip" data-cat="국·찌개" type="button">국·찌개</button>
+      <button class="chip" data-cat="반찬" type="button">반찬</button>
+      <button class="chip" data-cat="면·간식" type="button">면·간식</button>
+    </div>
+  </div>
+
+  <main class="grid" id="grid"></main>
+
+  <section class="note-card">
+    <div class="note-title">12개월 이상 유아식 기준</div>
+    <ul class="note-list">
+      <li><b>간</b> — 간장·소금·된장은 어른 음식의 1/3 이하로. 맛을 보며 조금씩 늘려요.</li>
+      <li><b>크기</b> — 재료는 아이 손가락보다 작게, 고기는 잘게 다지거나 잘게 썰어요.</li>
+      <li><b>알레르기</b> — 계란·우유·새우·밀·견과·생선은 처음엔 소량씩 확인해요.</li>
+      <li><b>꿀 금지</b> — 꿀이 든 음식은 12개월 미만에게 먹이지 않아요.</li>
+    </ul>
+    <div>만개의레시피에 공개된 돌아기 유아식 레시피를 모았어요. 각 레시피의 <b>원본 레시피 보기</b>로 원문을 확인할 수 있어요. 오른쪽 위 동그라미를 누르거나 상세 화면에서 <b>해봤어요 · X 표시</b>를 누르면 빨간 X가 그어져요. <b>+ 추가</b>로 우리 아이 레시피를 직접 넣을 수 있고, 직접 넣은 레시피는 상세 화면에서 수정·삭제할 수 있어요.</div>
+  </section>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<aside class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheet-head">
+    <div class="sheet-head-meta" id="sheetMeta">#1 · 밥·덮밥</div>
+    <button class="sheet-close" id="sheetClose" type="button" aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+</aside>
+
+<div class="backdrop editor-backdrop" id="editorBackdrop"></div>
+<aside class="sheet editor-sheet" id="editorSheet" aria-hidden="true">
+  <div class="sheet-head">
+    <div class="sheet-head-meta" id="editorMeta">레시피 추가</div>
+    <button class="sheet-close" id="editorClose" type="button" aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body">
+    <form id="recipeForm" novalidate>
+      <div class="field">
+        <label for="fTitle">메뉴 이름 <span class="opt">필수</span></label>
+        <input id="fTitle" type="text" maxlength="40" placeholder="예: 애호박 소고기 덮밥" autocomplete="off">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="fCat">카테고리</label>
+          <select id="fCat">
+            <option value="밥·덮밥">밥·덮밥</option>
+            <option value="국·찌개">국·찌개</option>
+            <option value="반찬">반찬</option>
+            <option value="면·간식">면·간식</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fAge">권장 월령</label>
+          <select id="fAge">
+            <option value="12개월+">12개월+</option>
+            <option value="14개월+">14개월+</option>
+            <option value="15개월+">15개월+</option>
+            <option value="16개월+">16개월+</option>
+            <option value="18개월+">18개월+</option>
+            <option value="24개월+">24개월+</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fIntro">한 줄 소개 <span class="opt">선택</span></label>
+        <input id="fIntro" type="text" maxlength="120" placeholder="예: 애호박과 소고기를 촉촉하게 볶은 덮밥" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="fIngredients">재료 <span class="opt">한 줄에 하나씩</span></label>
+        <textarea id="fIngredients" rows="4" placeholder="소고기 50g&#10;애호박 30g&#10;밥 1공기"></textarea>
+      </div>
+      <div class="field">
+        <label for="fSteps">만드는 법 <span class="opt">한 줄에 한 단계씩</span></label>
+        <textarea id="fSteps" rows="5" placeholder="재료를 먹기 좋은 크기로 썰어요.&#10;팬에 볶아요."></textarea>
+      </div>
+      <div class="field">
+        <label for="fTip">아기 맞춤 팁 <span class="opt">선택 · 한 줄에 하나씩</span></label>
+        <textarea id="fTip" rows="3" placeholder="간은 아기 간장으로 1/2만 넣어요."></textarea>
+      </div>
+      <div class="field">
+        <label for="fUrl">원본 링크 <span class="opt">선택</span></label>
+        <input id="fUrl" type="url" placeholder="https://..." autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="fPhoto">사진 <span class="opt">선택 · 최대 700px로 줄여 저장</span></label>
+        <div class="photo-row">
+          <label class="photo-pick" for="fPhoto">사진 고르기 / 찍기
+            <input id="fPhoto" type="file" accept="image/*">
+          </label>
+          <img class="photo-prev" id="photoPrev" alt="선택한 사진 미리보기">
+          <button type="button" class="photo-clear" id="photoClear">사진 빼기</button>
+        </div>
+      </div>
+      <p class="editor-error" id="editorError" role="alert"></p>
+      <div class="editor-actions">
+        <button type="button" class="editor-btn editor-btn-cancel" id="editorCancel">취소</button>
+        <button type="submit" class="editor-btn editor-btn-save" id="editorSave">저장</button>
+      </div>
+    </form>
+  </div>
+</aside>
+
+<script>
+const RECIPES = [{"id": "6997875", "num": 1, "title": "소고기 규동 덮밥", "cat": "밥·덮밥", "age": "12개월+", "img": "img/6997875.jpg", "url": "https://www.10000recipe.com/recipe/6997875", "source": "만개의레시피 · jangmj83", "intro": "한우 안심과 양파, 계란을 멸치육수에 자작하게 졸여 밥에 올린 돌아기 규동.", "ingredients": [{"label": "재료", "items": ["한우 안심 적당량", "양파 조금", "계란 1알", "아기 간장 3T", "아가베시럽 1T", "멸치육수 200ml", "참기름 1/2T", "밥 적당량"]}], "steps": ["양파와 소고기를 아기가 먹기 좋은 크기로 잘게 썰어요.", "멸치육수 200ml에 양파를 넣고 끓는 물에 5분간 익혀요.", "아기 간장 3T와 아가베시럽 1T를 넣어요.", "양파가 익으면 풀어둔 계란 1알을 넣고 잘 풀어요.", "소고기는 후라이팬에 볶아요. (따로 간하지 않아요)", "국물이 자작하게 남으면 불을 끄고 참기름 1/2T를 넣어 섞은 뒤, 밥 위에 소고기와 함께 올려요."], "tip": ["아기 간장 3T는 조금 짤 수 있어요. 1~2T부터 넣고 맛을 봐요.", "아가베시럽 대신 배퓨레나 잘 익은 양파의 단맛으로 대신해도 돼요.", "계란은 완전히 익혀 주고, 계란 알레르기 확인 후 급여하세요."]}, {"id": "6984886", "num": 2, "title": "조미료 없이 소불고기 덮밥", "cat": "밥·덮밥", "age": "12개월+", "img": "img/6984886.jpg", "url": "https://www.10000recipe.com/recipe/6984886", "source": "만개의레시피 · 겨미마미", "intro": "키위·배·양파 갈아 만든 베이스에 재운 소고기로 만든, 간장 없는 소불고기 덮밥.", "ingredients": [{"label": "소불고기", "items": ["소고기 150g"]}, {"label": "불고기 베이스", "items": ["키위 2개", "배 100g", "양파 50g", "다진마늘 10g", "물 50g"]}], "steps": ["키위, 배, 양파, 다진마늘, 물을 믹서기에 넣고 곱게 갈아 불고기 베이스를 만들어요.", "소고기에 불고기 베이스를 붓고 잘 섞어 3시간 이상 재워요.", "재운 소고기를 후라이팬에 구워 밥 위에 올리면 완성. (간장 없이도 불고기 맛이 나요)"], "tip": ["키위가 많이 시면 양을 줄이고 배·양파 비율을 늘려요.", "키위 알레르기가 있으면 빼고 배·양파만으로 재워요.", "남는 양념에 재운 고기는 냉장 3일 안에 쓰고, 소분해 냉동해도 좋아요.", "간장을 넣지 않아 저염이에요. 심심하면 아주 조금만 간을 더해요."]}, {"id": "7018329", "num": 3, "title": "시금치 리조또", "cat": "밥·덮밥", "age": "12개월+", "img": "img/7018329.jpg", "url": "https://www.10000recipe.com/recipe/7018329", "source": "만개의레시피 · 쏠라리리", "intro": "데친 시금치와 우유, 치즈로 고소하게 만든 12~14개월 리조또.", "ingredients": [{"label": "재료", "items": ["시금치 1/2단", "우유 3컵", "치즈 2장", "밥 2공기", "베이컨·양배추 약간 (선택)"]}], "steps": ["시금치는 끓는 물에 1분 정도 데쳐 찬물에 헹구고 꼭 짜요.", "데친 시금치 반과 우유 1컵을 믹서기에 넣고 형태가 보이지 않을 때까지 갈아요.", "베이컨과 양배추는 잘게 썰어요.", "팬에 베이컨을 먼저 볶아 기름을 낸 뒤 양배추를 숨이 죽을 때까지 볶아요.", "갈아둔 시금치를 넣고 볶다가 우유 2컵을 더 넣어요.", "우유가 끓어오르면 밥 2공기를 넣고 잘 섞으며 졸여요.", "치즈 2장을 넣고 꾸덕꾸덕해질 때까지 저으며 끓이면 완성."], "tip": ["베이컨은 짜니 빼거나, 데쳐서 기름만 내고 써요.", "우유·치즈 알레르기 확인 후 급여하고, 우유 알레르기가 있으면 분유나 물로 대체해요.", "식감을 원하면 시금치를 덜 갈아도 돼요. 마늘 약간을 넣으면 느끼함이 잡혀요."]}, {"id": "7038357", "num": 4, "title": "전자레인지 계란찜밥", "cat": "밥·덮밥", "age": "12개월+", "img": "img/7038357.jpg", "url": "https://www.10000recipe.com/recipe/7038357", "source": "만개의레시피 · 희망마이", "intro": "밥과 야채, 계란을 한 그릇에 담아 전자레인지로 3분 만에 완성하는 계란찜밥.", "ingredients": [{"label": "재료", "items": ["계란 1개", "당근 20g", "애호박 20g", "팽이버섯 20g", "밥 80g"]}, {"label": "양념", "items": ["간장 0.5T", "참기름 1T", "물 50ml"]}], "steps": ["당근, 애호박, 팽이버섯은 최대한 잘게 다져요. 팽이버섯은 길게 잘리지 않게 칼로 다져요.", "그릇에 다진 야채, 밥 80g, 계란 1개, 간장 0.5T, 물 50ml를 넣고 섞어요.", "랩으로 덮고 구멍을 다섯 개 정도 뚫어요.", "전자레인지에 3분 돌린 뒤, 덜 익었으면 30초~1분씩 더 돌려요."], "tip": ["간장 0.5T도 줄이거나 생략해도 돼요.", "팽이버섯은 목에 걸리지 않게 잘게 다져요.", "계란 알레르기 확인 후 급여하고, 뜨거우니 한 김 식혀요."]}, {"id": "7028005", "num": 5, "title": "아기 치즈계란김밥", "cat": "밥·덮밥", "age": "14개월+", "img": "img/7028005.jpg", "url": "https://www.10000recipe.com/recipe/7028005", "source": "만개의레시피 · 튼튼이찰떡이네", "intro": "아기김에 밥, 계란지단, 치즈를 말아 손으로 집어먹기 좋은 아기 김밥.", "ingredients": [{"label": "재료", "items": ["쌀밥 1인분", "아기김 1팩", "계란 1개", "치즈 1장", "야채 알갱이 1티스푼 (선택)", "참기름 1티스푼", "소금 1꼬집 (선택)"]}], "steps": ["밥에 참기름과 소금 1꼬집을 넣어 섞어요. (간을 안 하면 소금은 생략)", "계란을 풀어 야채 알갱이(또는 잘게 썬 파·양파)를 섞고, 기름 두른 팬에 얇고 넓게 부쳐요.", "계란지단을 돌돌 말아 김에 싸기 좋은 크기로 썰고, 치즈는 8등분해요.", "아기김에 밥을 얇게 펴고 계란지단과 치즈를 올려 돌돌 말면 완성."], "tip": ["소금 1꼬집은 생략해도 돼요. 아기김의 염분을 확인하세요.", "계란·우유(치즈) 알레르기 확인 후 급여하세요.", "한입 크기로 썰어 손으로 집어먹기 좋게 주고, 김은 질기니 잘게 썰어요."]}, {"id": "7005151", "num": 6, "title": "오야꼬동 닭고기덮밥", "cat": "밥·덮밥", "age": "15개월+", "img": "img/7005151.jpg", "url": "https://www.10000recipe.com/recipe/7005151", "source": "만개의레시피 · 아가맘", "intro": "우유에 담가 잡내를 뺀 닭다리살로 만든 아기용 오야꼬동.", "ingredients": [{"label": "재료", "items": ["닭다리살 300g", "달걀 2개", "양파 1/2개", "대파 1/2개", "진간장 2T", "맛술 1T", "올리고당 1T", "현미유", "통깨"]}], "steps": ["닭다리살을 우유에 20분 담가 잡내를 빼고 헹군 뒤 껍질을 제거해요.", "양파와 대파를 먹기 좋은 크기로 썰고, 달걀도 미리 풀어둬요.", "팬에 현미유를 두르고 닭다리살을 구운 뒤 먹기 좋게 잘라요.", "익은 고기에 양파와 대파를 넣고 볶아요.", "재료가 잠길 정도로 물을 붓고 진간장, 맛술, 올리고당으로 간해요.", "양념이 자작하게 졸면 달걀물을 빙 둘러 붓고, 아기용이니 충분히 익혀요. 통깨를 뿌려 밥에 올려요."], "tip": ["진간장 2T·올리고당 1T는 어른 양이에요. 아기 간장으로 바꾸고 1/3~1/2만 넣어 맛을 봐요.", "맛술 대신 물을 써도 되고, 달걀은 완전히 익혀요.", "계란 알레르기 확인 후 급여하세요. 닭다리살 껍질과 힘줄을 제거하면 부드러워요."]}, {"id": "6999030", "num": 7, "title": "찜닭덮밥", "cat": "밥·덮밥", "age": "15개월+", "img": "img/6999030.jpg", "url": "https://www.10000recipe.com/recipe/6999030", "source": "만개의레시피 · jangmj83", "intro": "닭안심과 감자, 당근을 멸치육수에 자작하게 졸인 찜닭덮밥.", "ingredients": [{"label": "재료", "items": ["닭안심 3토막", "감자 20g", "당근 15g", "양파 20g", "아기 간장 2T", "설탕 1/4T", "다진 마늘 1/2t", "멸치육수 200ml", "대파 조금"]}], "steps": ["야채와 힘줄을 제거한 닭안심을 작게 잘라요.", "웍에 멸치육수 200ml와 다진 마늘, 아기 간장 2T, 설탕 1/4T를 넣어요.", "감자, 당근, 양파를 넣고 단단한 감자와 당근이 익을 때까지 중불로 끓여요.", "닭안심을 넣고 국물이 자작해질 때까지 졸여요. (후추는 생략 가능)", "대파를 넣어 조금 더 저은 뒤 불을 꺼요."], "tip": ["설탕은 시럽이나 배퓨레로 대신해도 돼요.", "아기 간장 2T는 짤 수 있어 1T부터 넣어보고 조절해요.", "감자와 당근은 잘게 썰어 푹 익히고, 닭안심 힘줄은 꼭 제거해요."]}, {"id": "6998917", "num": 8, "title": "전복 내장 볶음밥", "cat": "밥·덮밥", "age": "15개월+", "img": "img/6998917.jpg", "url": "https://www.10000recipe.com/recipe/6998917", "source": "만개의레시피 · jangmj83", "intro": "전복 내장과 버터로 고소하게 볶은 돌아기 한 그릇 볶음밥.", "ingredients": [{"label": "재료", "items": ["전복 1마리", "애호박 10g", "당근 10g", "양파 10g", "아기 간장 1T", "아기 소금 조금", "참기름 1t", "버터 5g", "밥 1인분"]}], "steps": ["전복은 솔로 씻고 이빨을 밀어 빼요.", "전복살은 먹기 좋은 크기로 썰고, 내장은 얇은 막을 벗겨 속만 준비해요.", "애호박, 당근, 양파는 작게 다져요.", "밥 1인분에 전복 내장과 버터를 넣고 비벼둬요.", "기름 두른 팬에 전복살과 야채를 볶아요.", "야채가 익으면 비벼둔 밥을 넣고 아기 간장 1T로 간한 뒤, 부족한 간은 아기 소금으로 해요.", "참기름 1t를 넣고 조금 더 볶으면 완성."], "tip": ["전복은 알레르기 확인 후 급여하고, 잘게 썰어요.", "전복 내장은 신선한 것만 쓰고 얇은 막을 꼭 벗겨요. 부담되면 생략하고 전복살만 써요.", "아기 간장 1T는 줄여도 괜찮아요. 버터·참기름 향으로 간이 부족해도 맛있어요."]}, {"id": "6997940", "num": 9, "title": "전복죽 (16개월)", "cat": "밥·덮밥", "age": "16개월+", "img": "img/6997940.jpg", "url": "https://www.10000recipe.com/recipe/6997940", "source": "만개의레시피 · jangmj83", "intro": "찹쌀과 백미를 반반 섞어 전복을 듬뿍 넣고 끓인 부드러운 전복죽.", "ingredients": [{"label": "재료", "items": ["전복 2개", "백미 1/2컵", "찹쌀 1/2컵", "애호박 1토막", "양파 조금", "당근 1토막", "아기 소금 1/4T", "참기름 1T", "육수 500ml"]}], "steps": ["찹쌀 1/2컵과 백미 1/2컵을 30분간 물에 불려요.", "전복은 솔로 씻어 이빨을 빼고, 내장은 따로 떼어둬요.", "전복살, 당근, 애호박, 양파를 차퍼나 믹서로 곱게 갈아요.", "냄비에 참기름 1T를 두르고 불린 쌀과 터뜨린 전복 내장을 골고루 볶아요.", "다져둔 야채와 전복도 넣고 함께 볶아요.", "육수 500ml를 넣고 아기 소금 1/4T로 간한 뒤, 눌어붙지 않게 저으며 육수가 졸아들 때까지 끓여요.", "간을 보고 불을 끈 뒤 참기름 조금을 넣어 마무리해요."], "tip": ["멸치육수를 쓰면 자체 간이 있으니 소금은 생략하거나 양을 줄여요.", "전복 내장은 신선한 것만 쓰고, 알레르기 확인 후 급여하세요.", "16개월 무렵부터 먹기 좋은 죽이에요. 씹는 힘이 약하면 육수를 더 넣어 묽게 끓여요."]}, {"id": "7088004", "num": 10, "title": "무염 소고기 미역국", "cat": "국·찌개", "age": "12개월+", "img": "img/7088004.jpg", "url": "https://www.10000recipe.com/recipe/7088004", "source": "만개의레시피 · 사월의초간단유아식", "intro": "간을 하지 않고 미역과 소고기를 충분히 볶아 비린내 없이 끓인 무염 미역국.", "ingredients": [{"label": "재료", "items": ["소고기 120g", "건미역 5g", "채수 600ml", "참기름 1T", "다진마늘 1/2T"]}], "steps": ["건미역 5g을 물에 15분 불려 헹구고 물기를 짜요. 두꺼운 줄기는 빼거나 잘게 썰어요.", "팬에 참기름 1T와 다진마늘 0.5T를 넣고 미역을 중불에서 수분이 날리듯 충분히 볶아요.", "미역 물기가 어느 정도 사라지면 물 20ml를 넣고 2분 더 볶아요.", "소고기는 키친타월로 핏기를 빼고, 미역과 함께 뭉치지 않게 풀어가며 볶아요.", "소고기가 익으면 채수 600ml를 넣고 센 불에서 끓인 뒤, 끓어오르면 중약불로 줄여 20분 푹 끓여요."], "tip": ["간을 하지 않는 무염 미역국이에요. 채수만으로 감칠맛을 내요.", "건미역 줄기는 두꺼워 아기가 씹기 어려우니 제거해요.", "미역과 소고기를 먼저 충분히 볶아야 비린내가 안 나고, 소고기는 잘게 썰어요."]}, {"id": "6990252", "num": 11, "title": "두부 무 소고기 뭇국 (무염)", "cat": "국·찌개", "age": "12개월+", "img": "img/6990252.jpg", "url": "https://www.10000recipe.com/recipe/6990252", "source": "만개의레시피 · 박소소a", "intro": "채수만으로 끓인 두부·무·소고기 뭇국. 간을 안 해도 구수해요.", "ingredients": [{"label": "재료", "items": ["육수 500ml", "다진소고기 80g", "두부 1/3모", "무 60g", "파 3g", "양파 30g", "들깨 조금"]}], "steps": ["무, 두부, 양파, 파는 아기가 먹기 좋은 크기로 잘게 썰어요.", "냄비에 참기름을 두르고 무와 다진소고기를 볶아요.", "무가 투명해지면 채수 200ml를 넣고 자작하게 끓여요.", "남은 채수를 더 넣고 끓인 뒤, 두부와 파를 넣어요.", "마무리로 들깨가루를 조금 넣고 한소끔 더 끓이면 완성."], "tip": ["소금·간장 없이 채수만으로 끓인 무염 국이에요. 두돌 전에는 간을 하지 않아도 돼요.", "파는 알레르기 테스트 전이면 빼요. 들깨가루도 처음엔 소량으로 알레르기 확인 후 넣어요.", "다진 소고기를 쓰면 씹기 쉬워요. 무는 투명해질 때까지 푹 익혀요."]}, {"id": "7002895", "num": 12, "title": "소고기무국", "cat": "국·찌개", "age": "12개월+", "img": "img/7002895.jpg", "url": "https://www.10000recipe.com/recipe/7002895", "source": "만개의레시피 · jangmj83", "intro": "참기름에 소고기와 무를 볶아 국물을 낸 아기 소고기뭇국.", "ingredients": [{"label": "재료", "items": ["소고기 44g", "무 67g", "대파 8g", "다진마늘 1/2T"]}, {"label": "양념", "items": ["참기름 1T", "국간장 1T", "아기소금 조금", "후추"]}], "steps": ["소고기와 무는 먹기 좋게 썰고, 대파는 얇게 어슷썰어요.", "참기름 1T를 두른 냄비에 소고기를 볶아요.", "소고기가 익으면 무를 넣고 함께 볶아요.", "물을 넣고 후추를 아주 조금 넣어요. (생략 가능)", "떠오른 불순물을 걷어내요.", "국간장 1T를 넣고 부족한 간은 아기소금으로 맞춘 뒤, 다진마늘 1/2T를 넣어요.", "대파를 넣고 국물이 진하게 우러나면 불을 꺼요."], "tip": ["국간장 1T는 줄여 0.5T부터 넣어보고, 아기소금·후추는 생략해도 돼요.", "무와 소고기는 작게 썰어 푹 익혀요.", "12개월 아기에게는 간을 아주 약하게, 맛을 보며 조절해요."]}, {"id": "7005315", "num": 13, "title": "두부 감자 저염된장국", "cat": "국·찌개", "age": "12개월+", "img": "img/7005315.jpg", "url": "https://www.10000recipe.com/recipe/7005315", "source": "만개의레시피 · jangmj83", "intro": "저염된장으로 감자, 애호박, 두부를 듬뿍 넣고 끓인 된장국.", "ingredients": [{"label": "재료", "items": ["애호박 70g", "무 37g", "감자 34g", "양파 28g", "두부 101g", "저염 된장 2T", "육수 500ml"]}], "steps": ["애호박, 양파, 감자, 두부를 아기가 먹기 좋은 크기로 썰어요.", "냄비에 멸치육수 500ml를 붓고 저염된장 2T를 잘 풀어요.", "육수가 끓어오르면 모든 야채를 넣고 끓여요.", "떠오른 불순물과 거품을 걷어내요.", "중약불로 국물이 우러나도록 끓이다가, 재료가 다 익으면 두부와 대파를 넣어 3분 더 끓여요."], "tip": ["저염된장이라도 2T는 짤 수 있어요. 1T부터 풀어 맛을 보며 늘려요.", "감자와 무는 푹 익히고, 두부는 마지막에 넣어 부서지지 않게 해요.", "대두(된장·두부) 알레르기 확인 후 급여하세요."]}, {"id": "7009920", "num": 14, "title": "감자계란국", "cat": "국·찌개", "age": "12개월+", "img": "img/7009920.jpg", "url": "https://www.10000recipe.com/recipe/7009920", "source": "만개의레시피 · jangmj83", "intro": "채수에 감자와 계란을 풀어 담백하게 끓인 감자계란국.", "ingredients": [{"label": "재료", "items": ["채수 350ml", "계란 1알", "감자 1알", "양파 30g", "마늘 1/2T", "대파 조금", "국간장 1T", "아기소금 조금"]}], "steps": ["감자와 양파, 대파는 먹기 좋은 크기로 썰고 계란은 잘 풀어둬요.", "채수 350ml를 끓이다 감자와 양파를 넣어요.", "끓어오르면 다진 마늘 1/2T를 넣고 감자와 양파가 익을 때까지 중약불로 끓여요.", "풀어둔 계란을 부어 덩어리지지 않게 섞어요.", "국간장 1T를 조금 안 되게 넣고, 싱거우면 아기소금으로 간해요.", "계란이 완전히 익으면 대파를 넣고 후추를 아주 조금 뿌린 뒤 한소끔 끓여요."], "tip": ["베이비채수를 쓰면 간이 부드러워요. 국간장 1T는 0.5T로 줄여도 돼요.", "계란 알레르기 확인 후 급여하고, 계란은 완전히 익혀요.", "후추는 생략해도 되고, 감자는 잘게 썰어 푹 익혀요."]}, {"id": "6970403", "num": 15, "title": "맑은 순두부찌개", "cat": "국·찌개", "age": "12개월+", "img": "img/6970403.jpg", "url": "https://www.10000recipe.com/recipe/6970403", "source": "만개의레시피 · 닐리리쏭", "intro": "멸치육수에 연두부와 새우, 노른자를 풀어 맑게 끓인 순두부찌개.", "ingredients": [{"label": "재료", "items": ["연두부 100g", "새우 4마리", "계란 1개", "양파 1/2개", "버섯 1/3개", "파", "멸치육수 200g", "참기름 1스푼"]}], "steps": ["멸치육수를 내요.", "육수가 끓는 동안 양파와 버섯을 다져 넣어요.", "새우도 잘게 다져요. (씹기 좋게)", "육수가 끓으면 다진 채소와 새우를 넣고 한소끔 끓여요.", "순두부를 넣어요.", "순두부가 끓으면 계란 노른자만 풀어 둘러요.", "마지막으로 파와 참기름 한 방울을 넣어 마무리해요."], "tip": ["노른자만 쓰면 흰자 알레르기가 걱정될 때 부담이 줄어요. 그래도 계란 알레르기 확인 후 급여하세요.", "새우 알레르기 확인 후 급여하고, 완전히 익혀요.", "파는 알레르기 테스트 전이면 생략해요. 순두부·새우·멸치육수만으로 맛이 나요."]}, {"id": "6998377", "num": 16, "title": "맑은 육개장 (소고기국)", "cat": "국·찌개", "age": "15개월+", "img": "img/6998377.jpg", "url": "https://www.10000recipe.com/recipe/6998377", "source": "만개의레시피 · jangmj83", "intro": "소고기와 숙주, 무를 넣어 맵지 않게 끓인 맑은 육개장.", "ingredients": [{"label": "재료", "items": ["소고기 우둔살 150g", "양파 1/2개", "대파 1대", "통후추 5알", "표고버섯 1개", "무 100g", "숙주 1줌", "계란 1알", "다진마늘 1/2T", "물 500ml", "아기 간장 2T"]}], "steps": ["물 500ml에 양파 1/2개, 대파 1대, 통후추 5알, 소고기 우둔살을 넣고 30분간 끓여 육수를 내요.", "고기를 건져내고 먹기 좋게 잘라요.", "건더기는 건져낸 육수를 다시 끓이고, 끓어오르면 다진 마늘, 무, 소고기를 넣어 끓여요.", "무가 익으면 표고버섯, 숙주, 대파를 넣어요.", "아기 간장 2T로 간하고, 부족하면 소금을 조금 넣어요.", "다 익으면 풀어둔 계란 1알을 넣어 가볍게 저은 뒤 익으면 불을 꺼요."], "tip": ["통후추는 끓인 뒤 건져내요. 아기가 작으면 후추 알갱이가 남지 않게 확인해요.", "아기 간장 2T는 줄여 1T부터 시작해요.", "숙주·표고버섯은 잘게 썰어 목에 걸리지 않게 하고, 계란 알레르기 확인 후 급여하세요."]}, {"id": "7010611", "num": 17, "title": "콩나물 미소된장국", "cat": "국·찌개", "age": "15개월+", "img": "img/7010611.jpg", "url": "https://www.10000recipe.com/recipe/7010611", "source": "만개의레시피 · jangmj83", "intro": "멸치육수에 애호박, 두부, 콩나물을 넣고 미소된장으로 간한 된장국.", "ingredients": [{"label": "재료", "items": ["애호박 55g", "양파 39g", "두부 89g", "콩나물 1줌", "미소된장 1~2T", "육수 300ml"]}], "steps": ["애호박, 양파, 두부는 먹기 좋은 크기로 썰고 콩나물은 씻어요.", "멸치육수 300ml에 애호박과 양파를 넣고 강불로 끓이다, 끓어오르면 중약불로 낮춰 5분 더 끓여요.", "미소된장 1T를 먼저 넣고 맛을 본 뒤 부족하면 조금 더 넣어요.", "애호박이 다 익으면 두부와 콩나물을 넣어요.", "콩나물이 숨이 죽으면 대파를 넣어 1~2분 더 끓이고 불을 꺼요."], "tip": ["미소된장은 1T부터 맛을 보며 넣어요.", "콩나물은 아기가 먹기 좋게 잘라 목에 걸리지 않게 해요.", "멸치육수·대두(두부·된장) 알레르기 확인 후 급여하세요.", "짜면 물을 조금 보충하고, 싱거우면 미소된장을 조금 더 넣어요."]}, {"id": "7038134", "num": 18, "title": "아기 떡갈비", "cat": "반찬", "age": "12개월+", "img": "img/7038134.jpg", "url": "https://www.10000recipe.com/recipe/7038134", "source": "만개의레시피 · special21", "intro": "소고기·돼지고기 다짐육에 채소와 쌀가루를 넣어 부드러운 아기 떡갈비.", "ingredients": [{"label": "재료", "items": ["소고기다짐육 100g", "돼지고기다짐육 100g", "채소큐브 30g", "쌀가루 30g", "다진마늘 3g"]}], "steps": ["애호박·당근·양파 등 채소를 잘게 다져 30g 준비해요. (냉동 채소큐브 가능)", "소고기·돼지고기 다짐육, 채소, 쌀가루, 다진마늘을 볼에 넣고 반죽해요.", "많이 치댈수록 찰지고 부드러워져요.", "한 끼 분량씩 둥글납작하게 빚어요. 두께는 2cm 이하로!", "하나씩 랩에 싸 지퍼백에 담아 냉동 보관해요.", "에어프라이어 160도에 앞뒤 각각 10분씩 구워요. (기기에 따라 조절)", "간을 하는 아기는 아기 간장으로 취향껏 간해요. 간을 안 해도 부드럽고 맛있어요."], "tip": ["간은 아기 간장으로 선택이에요. 무염으로 만들면 돌 전후에도 좋아요.", "두께 2cm 이하로 빚어야 속까지 잘 익어요.", "소고기·돼지고기·마늘 알레르기 확인 후 급여하고, 잘게 씹기 어려우면 으깨줘요."]}, {"id": "7033898", "num": 19, "title": "연두부 계란찜", "cat": "반찬", "age": "12개월+", "img": "img/7033898.jpg", "url": "https://www.10000recipe.com/recipe/7033898", "source": "만개의레시피 · 희망마이", "intro": "연두부와 계란을 같은 비율의 물로 풀어 전자레인지로 만든 부드러운 계란찜.", "ingredients": [{"label": "재료", "items": ["연두부 1팩", "계란 2개", "당근 20g", "양파 20g", "대파 조금", "물 100ml"]}, {"label": "양념", "items": ["맛술 1T", "간장 1T", "참기름 1T"]}], "steps": ["당근, 양파, 대파를 최대한 잘게 다져요.", "계란 2개에 같은 양의 물 100ml를 넣어 풀어요.", "간장 1T, 맛술 1T, 참기름 1T를 넣어요.", "다진 야채를 섞어요.", "전자레인지 용기에 연두부를 먼저 넣고 계란물을 부은 뒤 연두부를 으깨요.", "전자레인지에 5분 돌리면 완성. 아이가 먹을 만큼 덜어 식혀 주세요."], "tip": ["맛술에는 알코올이 있어요. 생략하거나 물로 대체해도 돼요.", "간장 1T는 줄여 0.5T부터 넣어요.", "계란·대두(연두부) 알레르기 확인 후 급여하세요.", "전자레인지 용기에서 꺼낼 때 뜨거우니 조심하고 충분히 식혀요."]}, {"id": "7039202", "num": 20, "title": "소고기 두부조림 (무염)", "cat": "반찬", "age": "12개월+", "img": "img/7039202.jpg", "url": "https://www.10000recipe.com/recipe/7039202", "source": "만개의레시피 · special21", "intro": "두부와 소고기 다짐육만으로 냄비에 넣고 자작하게 졸인 무염 반찬.", "ingredients": [{"label": "재료", "items": ["두부 1모", "소고기다짐육 100g", "다진마늘 10g", "배도라지즙 2스푼 (선택)"]}], "steps": ["두부는 아기가 먹기 좋은 크기로 썰어요.", "냄비에 두부, 소고기 다짐육, 다진마늘을 모두 넣어요.", "배도라지즙 약 2스푼을 넣어요. (생략 가능, 단맛이 필요하면 과일퓨레로 대체)", "재료가 잠길 정도로만 물을 부어요.", "끓으면서 뜨는 거품을 걷어내며 중약불로 자작하게 졸여요.", "바닥에 촉촉함이 남을 때 불을 꺼요."], "tip": ["무염으로 만드는 반찬이에요. 간을 해도 아기 간장을 아주 조금만 넣어요.", "두부는 부드러워 잘 못 씹는 아기도 먹기 좋아요.", "대두(두부)·소고기 알레르기 확인 후 급여하세요.", "물을 너무 많이 넣으면 졸이는 시간만 길어져요."]}, {"id": "7022592", "num": 21, "title": "새송이버섯 들깨볶음", "cat": "반찬", "age": "12개월+", "img": "img/7022592.jpg", "url": "https://www.10000recipe.com/recipe/7022592", "source": "만개의레시피 · 볼빵빵떠아맘", "intro": "새송이버섯을 채수에 익히고 들깨가루로 고소하게 볶은 버섯반찬.", "ingredients": [{"label": "재료", "items": ["새송이버섯", "들깨가루 2작은술", "간장 1작은술", "소금 1꼬집", "물 적당량"]}], "steps": ["새송이버섯은 흐르는 물에 살짝 씻어요.", "아이가 먹기 좋은 크기로 썰어요. (돌아기는 깍둑썰기나 길쭉하게)", "팬에 버섯을 넣고 자작하게 잠길 정도로 물이나 채수를 부어 익혀요. (기름 없이 물볶음 가능)", "들깨가루 2작은술을 넣어요. (처음엔 1작은술부터)", "간장 1작은술과 소금 1꼬집을 넣어요. 무염은 생략!", "자작하게 졸아들면 완성."], "tip": ["무염 아기는 간장·소금을 빼도 고소하고 맛있어요.", "들깨가루는 처음 먹는 아이라면 알레르기 테스트 후 1작은술부터 넣어요.", "버섯은 질기니 작게 썰고 푹 익혀요."]}, {"id": "7033797", "num": 22, "title": "두부 야채전", "cat": "반찬", "age": "12개월+", "img": "img/7033797.jpg", "url": "https://www.10000recipe.com/recipe/7033797", "source": "만개의레시피 · 희망마이", "intro": "두부에 잘게 다진 야채와 계란, 부침가루를 섞어 부친 두부 야채전.", "ingredients": [{"label": "재료", "items": ["두부 1/2모", "애호박 30g", "양파 30g", "당근 20g", "대파 20g", "팽이버섯 20g", "계란 1개", "부침가루 2T"]}], "steps": ["두부 반모를 전자레인지에 1분 돌려 수분을 빼고, 키친타월로 물기를 꼭 짜요.", "애호박, 양파, 당근, 대파, 팽이버섯을 최대한 잘게 다져요.", "볼에 두부를 으깨고 다진 야채를 골고루 섞어요.", "부침가루 2T와 계란 1개를 넣어 뭉치지 않게 섞어요.", "팬을 예열하고 기름을 살짝 두른 뒤, 아기 먹기 좋은 크기로 부쳐요."], "tip": ["부침가루(밀) 알레르기가 있으면 쌀가루로 대체해요.", "계란·대두 알레르기 확인 후 급여하세요.", "두부 물기를 잘 빼야 반죽이 잘 뭉쳐요. 기름은 아주 조금만 둘러요."]}, {"id": "7045454", "num": 23, "title": "새우 브로콜리 치즈전", "cat": "반찬", "age": "12개월+", "img": "img/7045454.jpg", "url": "https://www.10000recipe.com/recipe/7045454", "source": "만개의레시피 · 쩡약", "intro": "브로콜리와 새우, 아기 치즈를 다져 쌀가루 반죽으로 부친 무염 전.", "ingredients": [{"label": "재료", "items": ["새우 1개", "브로콜리 20g", "아기 치즈 1/2장", "쌀가루 2T", "물 1.5T"]}], "steps": ["브로콜리는 씻어 전자레인지에 30초(700W) 살짝 익혀요.", "새우는 다듬어 전자레인지에 90초(700W) 익혀요.", "익은 브로콜리, 새우, 아기 치즈를 모두 잘게 다져요.", "쌀가루 2T와 물 1.5T를 넣고 반죽해요. 농도에 맞게 양을 조절해요.", "팬에 기름을 살짝 두르고 중간 불에서 아기 먹기 좋은 크기로 부쳐요.", "노릇노릇 익으면 완성."], "tip": ["새우 알레르기 확인 후 급여하고, 완전히 익혀요.", "아기 치즈에도 염분이 있으니 간은 치즈로만 해요.", "쌀가루를 써서 밀가루 없이 만들 수 있어요. 반죽이 되직하면 물을 조금 더 넣어요."]}, {"id": "7010620", "num": 24, "title": "간장 닭조림 (닭안심)", "cat": "반찬", "age": "15개월+", "img": "img/7010620.jpg", "url": "https://www.10000recipe.com/recipe/7010620", "source": "만개의레시피 · jangmj83", "intro": "닭안심에 힘줄을 제거하고 아기간장 양념으로 부드럽게 졸인 닭조림.", "ingredients": [{"label": "재료", "items": ["닭안심 5조각", "대파 1대"]}, {"label": "양념", "items": ["참기름 1T", "아기간장 2T", "굴소스 1/2T", "설탕 1/2T", "마늘 1T", "후추 톡톡"]}], "steps": ["참기름 1T, 아기간장 2T, 굴소스 1/2T, 설탕 1/2T, 다진마늘 1T, 후추를 섞어 양념장을 만들어요.", "닭안심은 근막과 힘줄을 제거하고 너무 작지 않게 썰어요. 대파도 숭덩숭덩 썰어요.", "냄비에 물 200ml와 대파를 넣어 끓여요.", "양념장을 넣고, 끓어오르면 닭안심을 넣어요.", "중약불로 물이 졸아들 때까지 충분히 졸여요.", "물이 자작하게 남으면 불을 끄고 통깨를 뿌려요."], "tip": ["아기간장 2T·굴소스·설탕은 줄여요. 1T부터 넣고 맛을 봐요.", "닭안심 힘줄을 제거하면 훨씬 부드러워요.", "후추는 생략해도 돼요. 닭고기 알레르기 확인 후 급여하세요."]}, {"id": "7010610", "num": 25, "title": "간장 소고기 감자조림", "cat": "반찬", "age": "15개월+", "img": "img/7010610.jpg", "url": "https://www.10000recipe.com/recipe/7010610", "source": "만개의레시피 · jangmj83", "intro": "감자와 소고기 안심을 멸치육수에 자작하게 졸인 간장 감자조림.", "ingredients": [{"label": "재료", "items": ["감자 1알 100g", "양파 27g", "소고기안심 33g", "대파 15g", "다진마늘 1/2T", "간장 1T", "아가베시럽 2/3T", "설탕 1/3T", "참기름 조금"]}], "steps": ["감자, 양파, 소고기, 대파를 먹기 좋은 크기로 썰어요.", "멸치육수에 감자를 먼저 넣어 익혀요.", "육수가 끓어오르면 다진마늘 1/2T를 넣어요.", "양파와 소고기를 넣고 중약불로 낮춰 끓여요.", "간장 1T, 아가베시럽 2/3T, 설탕 1/3T를 넣고 후추를 소량 뿌려요. (시럽은 올리고당·물엿으로 대체 가능)", "육수가 자작해지면 대파를 넣어 조금 더 졸이고, 참기름을 넣어 섞은 뒤 통깨를 뿌려요."], "tip": ["간장 1T와 시럽·설탕은 줄여도 돼요. 아이 간에 맞춰 1/2T부터.", "감자는 투명해질 때까지 푹 익혀야 부드러워요.", "소고기 알레르기 확인 후 급여하고, 잘게 썰어요."]}, {"id": "7010458", "num": 26, "title": "바지락 칼국수", "cat": "면·간식", "age": "15개월+", "img": "img/7010458.jpg", "url": "https://www.10000recipe.com/recipe/7010458", "source": "만개의레시피 · jangmj83", "intro": "멸치육수와 바지락으로 시원하게 끓인 돌아기용 바지락 칼국수.", "ingredients": [{"label": "재료 (성인 2 + 아기 1)", "items": ["바지락 800g", "칼국수면 2.5인분", "멸치육수 1.5L", "당근 30g", "양파 30g", "아기소금", "후춧가루 조금", "부추 조금"]}], "steps": ["바지락에 굵은 소금을 넣고 호일을 덮어 2~3시간 해감해요.", "당근과 양파는 채 썰어요.", "물 1.5L에 다시팩을 넣어 육수를 우린 뒤 해감한 바지락을 넣고 강불로 끓여요.", "떠오른 불순물을 걷어내요.", "바지락이 익으면 야채와 칼국수면을 넣어 8~9분 끓여요.", "면이 다 익으면 후추를 톡톡 뿌리고 불을 끈 뒤 부추를 넣어 뒤적여요."], "tip": ["아기 몫은 소금·후추를 생략하거나 아주 조금만 넣어요.", "칼국수면은 아기 먹기 좋게 짧게 자르고, 바지락 살은 잘게 썰어요.", "바지락 알레르기 확인 후 급여하고, 해감은 2~3시간 충분히 해요."]}, {"id": "6998812", "num": 27, "title": "크레미 크림파스타", "cat": "면·간식", "age": "12개월+", "img": "img/6998812.jpg", "url": "https://www.10000recipe.com/recipe/6998812", "source": "만개의레시피 · jangmj83", "intro": "크레미와 우유, 아기치즈로 만든 고소한 크림 푸실리 파스타.", "ingredients": [{"label": "재료", "items": ["푸실리면 1줌", "무염버터 5g", "크레미 1개", "양파 15g", "치즈 1장", "다진마늘 1t", "우유 또는 분유 200ml"]}], "steps": ["냄비에 물을 올려 푸실리면을 15~20분 푹 익혀요.", "팬에 무염버터 5g을 녹이고 다진마늘을 볶아요.", "마늘이 익으면 양파를 넣어 노릇하게 볶아요.", "우유(또는 분유) 200ml를 붓고 잘게 자른 크레미를 넣어요.", "우유가 끓어오르면 아기치즈 1장을 넣고 잘 저어요.", "익힌 푸실리를 넣어 소스가 배도록 졸여요. 땅콩가루가 있으면 조금 뿌려요."], "tip": ["크레미(게맛살)는 나트륨과 알레르기 성분을 확인하세요. 게·생선 알레르기가 있으면 빼요.", "우유 대신 분유를 써도 돼요. 우유 알레르기 확인 후 급여하세요.", "땅콩가루는 견과 알레르기 확인 후에만 소량 넣어요.", "푸실리는 15~20분 푹 익혀 부드럽게 해요."]}, {"id": "7039205", "num": 28, "title": "소고기 토마토 파스타", "cat": "면·간식", "age": "12개월+", "img": "img/7039205.jpg", "url": "https://www.10000recipe.com/recipe/7039205", "source": "만개의레시피 · special21", "intro": "토마토를 데쳐 껍질과 씨를 제거하고 고기·채소와 함께 졸인 소스 파스타.", "ingredients": [{"label": "재료", "items": ["소고기다짐육 50g", "돼지고기다짐육 50g", "채소큐브 50g", "토마토 2개", "아기치즈 1장", "파스타면 (집에 있는 면)"]}], "steps": ["토마토는 씻어 꼭지를 떼고 십자 칼집을 내요.", "끓는 물에 껍질이 벌어질 정도로만 살짝 데쳐요.", "식힌 뒤 껍질을 벗기고 씨를 발라내고 가볍게 다져요.", "냄비에 고기, 채소큐브, 토마토를 모두 넣고 뚜껑을 덮어 약불로 끓여요. (물을 따로 넣지 않아요)", "고기가 익으면 아기치즈 1장을 넣어 녹이며 졸여요.", "파스타면은 충분히 푹 익혀 흐르는 물에 가볍게 헹구고 물기를 빼요.", "익힌 면에 소스를 곁들여요. 소스는 소분해 냉동해도 좋아요."], "tip": ["토마토 껍질과 씨는 벗겨내고 발라내야 목에 걸리지 않아요.", "소고기·돼지고기 알레르기 확인 후 급여하고, 다짐육이라 씹기 쉬워요.", "아기치즈 1장으로 간을 해요. 소금·간장은 넣지 않아도 돼요.", "면은 푹 익혀 부드럽게 하고, 잘게 잘라 주세요."]}, {"id": "7009503", "num": 29, "title": "아기 라구소스 (파스타·밥용)", "cat": "면·간식", "age": "12개월+", "img": "img/7009503.jpg", "url": "https://www.10000recipe.com/recipe/7009503", "source": "만개의레시피 · 피노비버", "intro": "무염버터와 사과퓨레로 신맛을 잡은 아기 라구소스. 파스타·밥 모두 좋아요.", "ingredients": [{"label": "아기 라구소스", "items": ["토마토 소스 500ml", "소고기 250g", "양파 1/2개", "무염버터 10g", "사과퓨레 100ml"]}, {"label": "아기 라구파스타", "items": ["라구소스 100g", "아기용 파스타면 20g", "아기치즈 1장"]}], "steps": ["양파 1/2개를 썰어 믹서기에 곱게 갈아요.", "팬에 무염버터 10g을 녹이고 간 양파를 노릇하게 볶아요.", "소고기 다짐육을 넣고 함께 볶아요.", "토마토 소스 500ml와 사과퓨레 100ml를 넣고, 눌어붙지 않게 저으며 졸여요.", "소스가 적당히 졸아지면 불을 꺼요.", "아기 파스타면을 푹 익혀 라구소스 100g과 아기치즈 1장을 넣어 버무려요.", "남은 소스는 소분해 냉동 보관해요."], "tip": ["사과퓨레가 토마토의 신맛을 중화해줘요. 설탕 없이도 달콤해요.", "무염버터와 아기치즈만으로 간을 해요. 소금을 넣지 않아도 OK.", "소고기 알레르기 확인 후 급여하고, 남은 소스는 소분해 냉동해요.", "토마토 소스가 튀니 뚜껑을 살짝 덮고 저어요."]}, {"id": "6998645", "num": 30, "title": "사과퓨레", "cat": "면·간식", "age": "12개월+", "img": "img/6998645.jpg", "url": "https://www.10000recipe.com/recipe/6998645", "source": "만개의레시피 · jangmj83", "intro": "사과 하나로 만드는 무설탕 사과퓨레. 입자가 곱고 달콤해요.", "ingredients": [{"label": "재료", "items": ["사과 1개"]}], "steps": ["사과를 깨끗이 씻어 껍질을 까요.", "빨리 익도록 작은 크기로 썰어요.", "냄비에 물을 받아 사과를 넣고 끓어오르면 중불로 낮춰 20분 끓여요.", "불을 끄고 한김 식힌 사과를 믹서기에 넣고 갈아요. 잘 갈리지 않으면 물을 조금 넣어요.", "그릇에 담으면 완성."], "tip": ["사과만 들어가는 무설탕 간식이에요. 씨와 껍질은 제거해요.", "갈아준 퓨레는 냉장 2~3일 안에 먹이고, 남으면 소분 냉동해요.", "사과 알레르기는 드물지만 처음엔 소량으로 확인해요.", "묽기는 아이 월령에 맞춰 물 양으로 조절해요."]}, {"id": "6982585", "num": 31, "title": "단호박 계란빵", "cat": "면·간식", "age": "12개월+", "img": "img/6982585.jpg", "url": "https://www.10000recipe.com/recipe/6982585", "source": "만개의레시피 · 핸디B", "intro": "으깬 단호박과 계란, 우유를 섞어 에어프라이어로 구운 단호박 계란빵.", "ingredients": [{"label": "재료", "items": ["으깬 단호박 3큰술", "밀가루 5큰술", "우유 50ml", "비정제설탕 10g", "달걀 1개", "소금 1꼬집"]}], "steps": ["준비한 재료를 모두 볼에 넣고 섞어요.", "열탕 소독한 실리콘 머핀틀에 반죽을 나눠 담아요.", "에어프라이어 예열 없이 150도에서 18분 구워요.", "식힌 뒤 아기 손에 크면 반으로 잘라 먹여요."], "tip": ["달걀·우유·밀가루 알레르기 확인 후 급여하세요.", "설탕 10g은 줄이거나 생략해도 돼요. 단호박 자체 단맛이 있어요.", "우유 대신 분유나 물로 대체할 수 있어요.", "아기 손에 크면 반으로 잘라 주고 목에 걸리지 않게 살펴요."]}, {"id": "7018326", "num": 32, "title": "고구마스프", "cat": "면·간식", "age": "12개월+", "img": "img/7018326.jpg", "url": "https://www.10000recipe.com/recipe/7018326", "source": "만개의레시피 · 쏠라리리", "intro": "고구마와 우유, 치즈로 꾸덕하게 만든 고구마스프.", "ingredients": [{"label": "재료", "items": ["고구마 400g", "양파 1/2", "우유 3컵", "버터 5g", "치즈 2장"]}], "steps": ["고구마는 미리 삶아 껍질을 벗기고, 양파는 작게 썰어요.", "고구마와 우유 1컵을 믹서기에 넣고 죽처럼 곱게 갈아요.", "무염버터 5g에 양파를 투명해질 때까지 볶아요.", "갈아둔 고구마를 넣고, 어느 정도 끓으면 우유 2컵을 더 넣어요.", "꾸덕해질 때까지 데우다가 어린이 치즈 2장을 넣어 녹여요. (없으면 생략)", "꾸덕한 고구마스프가 끓어오르면 완성."], "tip": ["우유 알레르기 확인 후 급여하세요. 우유 대신 분유로도 만들 수 있어요.", "치즈는 생략해도 되고, 치즈를 넣으면 간을 따로 하지 않아도 돼요.", "고구마 껍질은 벗기고, 뜨거우니 한 김 식혀요."]}, {"id": "7066712", "num": 33, "title": "돌아기 치즈케이크", "cat": "면·간식", "age": "12개월+", "img": "img/7066712.jpg", "url": "https://www.10000recipe.com/recipe/7066712", "source": "만개의레시피 · 풀잎맘", "intro": "우유와 치즈, 쌀가루로 전자레인지로 간단히 만드는 돌아기 치즈케이크.", "ingredients": [{"label": "재료", "items": ["우유 180ml", "치즈 2장", "계란 1개", "쌀가루 60g", "그릭요거트 1개", "방울토마토 4개"]}], "steps": ["볼에 우유 180ml와 치즈 2장을 넣고, 전자레인지에 2분·2분·1분 나눠 돌려 치즈를 녹여요.", "치즈가 잘 섞이게 저은 뒤 쌀가루 60g을 넣어요.", "계란 1개를 넣어 섞어요.", "전자레인지 용기에 반죽을 넣고 바닥을 톡톡 쳐 기포를 빼요.", "전자레인지에 5분 돌려 안까지 익혀요.", "그릭요거트와 방울토마토로 데코하면 완성."], "tip": ["방울토마토는 목에 걸릴 수 있어요. 반드시 세로로 잘게 썰거나 빼세요.", "우유·계란 알레르기 확인 후 급여하세요.", "설탕을 넣지 않아 아이 간식으로 부담이 적어요. (쌀가루라 밀가루 없음)", "전자레인지에서 갓 꺼낸 그릇은 매우 뜨거우니 충분히 식혀요."]}, {"id": "7038195", "num": 34, "title": "돌아기 마파두부덮밥", "cat": "밥·덮밥", "age": "12개월+", "img": "img/7038195.jpg", "url": "https://www.10000recipe.com/recipe/7038195", "source": "만개의레시피 · 아인맘", "intro": "소고기와 애호박·당근·파프리카·두부를 채수에 볶아 쌀가루로 걸쭉하게 마무리한 무염 마파두부 덮밥.", "ingredients": [{"label": "재료", "items": ["소고기 60g", "애호박 30g", "당근 60g", "노란 파프리카 30g", "두부 1/6모", "채수 80ml", "쌀가루 1T", "올리브유 조금"]}], "steps": ["소고기, 애호박, 당근, 파프리카, 두부는 아기가 먹기 좋은 크기로 잘게 썰어요.", "웍에 올리브유를 두르고 소고기를 먼저 볶아요.", "소고기가 익기 시작하면 애호박, 당근, 파프리카를 넣고 채소가 잘 익도록 볶아요.", "채수 80ml를 붓고 두부를 작은 큐브로 썰어 넣어요.", "쌀가루 1T를 물에 풀어 넣고 두부가 부서지지 않게 살살 뒤집으며 걸쭉해질 때까지 볶아요.", "밥 위에 올리면 완성. 아기치즈나 깨로 장식해도 좋아요."], "tip": ["간장 없이 채수와 재료만으로 간을 맞춘 무염 덮밥이에요.", "두부·소고기 알레르기 확인 후 급여하세요.", "애호박과 당근은 다른 재료보다 푹 익혀야 아기가 먹기 편해요.", "채수가 없으면 물로 대신해도 돼요."]}, {"id": "6999203", "num": 35, "title": "소고기 단호박 리조또", "cat": "밥·덮밥", "age": "12개월+", "img": "img/6999203.jpg", "url": "https://www.10000recipe.com/recipe/6999203", "source": "만개의레시피 · jangmj83", "intro": "푹 쪄낸 단호박과 소고기, 분유·아기치즈로 고소하게 만든 돌아기 리조또.", "ingredients": [{"label": "재료", "items": ["단호박 200g", "양파 1/2개", "소고기 등심 100g", "아기 치즈 2장", "육수 200ml", "분유 3T", "무염버터 5g", "밥 1공기"]}], "steps": ["단호박은 찜기에 15분간 쪄서 껍질을 벗기고, 양파와 소고기는 차퍼로 잘게 다져요.", "웍에 무염버터를 녹이고 양파와 소고기를 중불에서 볶아요.", "소고기가 완전히 익으면 멸치육수 200ml를 넣고 끓여요.", "쪄낸 단호박은 물 100ml와 함께 믹서에 곱게 갈아요.", "볶은 웍에 밥 한 공기와 갈아둔 단호박, 분유 3스푼을 넣어요.", "아기치즈 2장을 넣고 녹이며 저어요. 싱거우면 아기치즈를 한 장 더 넣어요.", "물기가 졸아 리조또처럼 되면 완성."], "tip": ["단호박은 익은 뒤에 껍질을 벗기면 쉽게 벗겨져요.", "분유·치즈·버터 알레르기 확인 후 급여하고, 우유 알레르기가 있으면 분유 대신 물로 조절해요.", "치즈 간만으로 싱거우면 소금 대신 아기치즈를 한 장 더해요."]}, {"id": "7035966", "num": 36, "title": "소고기 삼색 소보로 덮밥", "cat": "밥·덮밥", "age": "15개월+", "img": "img/7035966.jpg", "url": "https://www.10000recipe.com/recipe/7035966", "source": "만개의레시피 · 희망마이", "intro": "소고기 소보로, 애호박, 부드러운 스크램블을 한 그릇에 올려 비벼 먹는 삼색 덮밥.", "ingredients": [{"label": "재료", "items": ["소고기 다짐육 100g", "애호박 1/3개", "계란 2개", "밥 150g", "무염버터 (또는 기름)"]}, {"label": "양념", "items": ["간장 1.5T", "맛술 1T", "올리고당 1T", "참기름 1T"]}], "steps": ["소고기 다짐육은 핏물을 빼고, 애호박은 잘게 채 썰어요.", "팬에 무염버터를 녹여 애호박을 볶아 덜어둬요.", "같은 팬에 계란 2개를 풀어 약불에서 천천히 저어 부드러운 스크램블을 만들어요.", "고기를 넣고 맛술 1T, 간장 1.5T, 올리고당 1T를 넣어 볶아요.", "그릇에 밥을 깔고 애호박·계란·소고기를 색깔 맞춰 올려요.", "참기름 1T를 둘러 비벼 먹어요."], "tip": ["간장 1.5T·올리고당 1T는 유아 기준으로는 짤 수 있어요. 아기 간장으로 바꾸고 1/2~2/3만 넣어 맛을 봐요.", "맛술은 생략하거나 물로 대체해도 돼요.", "계란·소고기 알레르기 확인 후 급여하세요."]}, {"id": "7030838", "num": 37, "title": "소고기 양송이 덮밥", "cat": "밥·덮밥", "age": "15개월+", "img": "img/7030838.jpg", "url": "https://www.10000recipe.com/recipe/7030838", "source": "만개의레시피 · 소담", "intro": "소고기와 양송이버섯, 당근을 육수에 끓이고 전분물로 농도를 맞춘 촉촉한 덮밥.", "ingredients": [{"label": "재료", "items": ["소고기 50g", "양송이버섯 4개", "당근 약간", "대파 1/3대", "육수 150ml", "현미유"]}, {"label": "양념", "items": ["진간장 1T", "올리고당 1T", "전분물 (전분가루 조금 + 물)", "참기름", "깨"]}], "steps": ["육수를 준비하고, 양송이버섯·당근·대파는 아기가 먹기 좋게 잘라요.", "소고기는 핏물을 빼요.", "팬에 기름을 두르고 대파로 파기름을 낸 뒤 소고기를 볶아요.", "소고기 겉면이 익으면 양송이버섯과 당근을 넣고 함께 볶아요.", "육수 150ml와 진간장 1T, 올리고당 1T를 넣고 끓여요.", "전분물을 조금씩 넣어 농도를 맞추고, 불을 끈 뒤 참기름과 깨로 마무리해요."], "tip": ["진간장 1T·올리고당 1T는 줄여 1/2T부터 넣어 맛을 봐요.", "전분물은 전분가루 1/2t에 물 2t 정도를 섞어 조금씩 넣어요.", "소고기·버섯 알레르기 확인 후 급여하세요."]}, {"id": "7034241", "num": 38, "title": "새우 달걀 덮밥", "cat": "밥·덮밥", "age": "15개월+", "img": "img/7034241.jpg", "url": "https://www.10000recipe.com/recipe/7034241", "source": "만개의레시피 · 소담", "intro": "새우와 팽이버섯을 볶아 육수에 끓이고 달걀을 부어 마무리한, 전분 없이 담백한 덮밥.", "ingredients": [{"label": "재료", "items": ["달걀 2개", "새우 7~8마리", "팽이버섯 1봉", "대파 1/2대", "육수 300ml", "현미유"]}, {"label": "양념", "items": ["진간장 1T", "올리고당 0.5T", "맛술 1T", "참기름 1T"]}], "steps": ["새우는 물기를 닦고 먹기 좋은 크기로 잘라요. 대파는 송송 썰고 팽이버섯도 짧게 잘라요.", "달걀 2개는 미리 풀어둬요.", "팬에 현미유를 두르고 대파를 먼저 볶아요.", "새우에 맛술 1T를 넣어 볶다가 팽이버섯을 넣고 함께 볶아요.", "육수 300ml와 진간장 1T, 올리고당 0.5T를 넣고 끓여요.", "달걀물을 부어 완전히 익히고 참기름으로 마무리해 밥 위에 올려요."], "tip": ["새우 알레르기 확인 후 급여하고, 완전히 익혀요.", "진간장 1T는 1/2T로 줄여도 돼요. 맛술을 빼면 더 순해요.", "팽이버섯은 잘게 잘라 목에 걸리지 않게 해요."]}, {"id": "7037500", "num": 39, "title": "소고기 팽이버섯 볶음밥", "cat": "밥·덮밥", "age": "15개월+", "img": "img/7037500.jpg", "url": "https://www.10000recipe.com/recipe/7037500", "source": "만개의레시피 · 희망마이", "intro": "소고기 다짐육과 팽이버섯·양파·대파를 무염버터에 볶아 밥을 섞은 고소한 볶음밥.", "ingredients": [{"label": "재료", "items": ["소고기 50g", "팽이버섯 40g", "양파 20g", "대파 20g", "밥 100g", "무염버터 5g (또는 식용유)"]}, {"label": "양념", "items": ["맛술 0.5T", "간장 0.5T", "참기름 1T"]}], "steps": ["소고기는 핏물을 빼고, 팽이버섯·양파·대파는 먹기 좋게 잘게 썰어요.", "팬에 무염버터를 녹여 팽이버섯, 양파, 대파를 볶아요.", "팬 한쪽에 소고기를 넣고 맛술 0.5T와 함께 볶아요.", "고기와 채소를 섞어 볶다가 간장 0.5T와 참기름 1T를 넣어요.", "밥 100g을 넣고 뭉치지 않게 고루 볶아요."], "tip": ["간장 0.5T로 간을 하니 어른 간이 부담되면 아기 간장으로 바꿔요.", "팽이버섯은 짧게 잘라 목에 걸리지 않게 해요.", "소고기·버섯 알레르기 확인 후 급여하세요."]}, {"id": "7005321", "num": 40, "title": "들깨 배춧국", "cat": "국·찌개", "age": "15개월+", "img": "img/7005321.jpg", "url": "https://www.10000recipe.com/recipe/7005321", "source": "만개의레시피 · jangmj83", "intro": "알배추와 새우를 멸치육수에 끓이고 들깨가루를 넉넉히 풀어 구수하게 만든 국.", "ingredients": [{"label": "재료", "items": ["알배추 149g", "양파 51g", "대파 35g", "새우 63g", "다진마늘 1/2T", "들깨가루 3T", "멸치육수 500ml"]}, {"label": "양념", "items": ["국간장 1T", "아기소금 조금"]}], "steps": ["배추와 양파는 먹기 좋게 썰고, 새우는 내장을 빼고 잘게 썰어요.", "멸치육수 500ml에 다진마늘 1/2T를 넣고 끓여요.", "육수가 끓어오르면 알배추, 양파, 새우를 넣어요.", "떠오른 불순물을 걷어내고 국간장 1T로 간해요.", "들깨가루 3T를 넣어 잘 풀어요. 더 걸쭉하게 먹고 싶으면 들깨가루를 더 넣어요.", "대파를 넣고 한소끔 더 끓여 국물이 우러나면 완성."], "tip": ["새우·들깨 알레르기 확인 후 급여하세요.", "국간장 1T는 0.5T부터 넣어보고 아기소금으로 맞춰요.", "들깨가루는 처음엔 1T부터 넣어 알레르기 확인 후 늘려요."]}, {"id": "7012271", "num": 41, "title": "오징어 무국", "cat": "국·찌개", "age": "18개월+", "img": "img/7012271.jpg", "url": "https://www.10000recipe.com/recipe/7012271", "source": "만개의레시피 · 쏠라리리", "intro": "무와 양파를 푹 익힌 육수에 오징어를 짧게 끓여 시원한 아기 오징어국.", "ingredients": [{"label": "재료", "items": ["오징어 1마리", "무 1/4개", "양파 1/2개", "대파 1줌", "물 적당량 (재료가 잠길 정도)", "코인육수 1T"]}, {"label": "양념", "items": ["국간장 1.5T", "맛술 2T"]}], "steps": ["무와 양파는 입에 걸리지 않게 작게 깍둑 썰고, 대파는 잘게 썰어요.", "냄비에 물을 넉넉히 붓고 코인육수 1T를 넣어 끓여요.", "오징어는 내장과 눈을 제거하고 손가락 마디 크기로 잘라요.", "육수가 끓으면 무, 양파를 넣고 무가 투명해질 때까지 끓이며 거품을 걷어요.", "오징어를 넣고 5분 정도만 끓여요. 오래 끓이면 질겨져요.", "국간장 1.5T와 맛술 2T로 간하고 대파를 넣어 한 번 더 끓여요."], "tip": ["오징어 알레르기 확인 후 급여하세요. 오징어는 5분 이상 끓이면 질겨지니 마지막에 짧게 익혀요.", "국간장과 코인육수 양은 줄여 국간장 1T 이하로 맞춰요.", "무는 투명해질 때까지 푹 익히고, 오징어는 잘게 썰어요."]}, {"id": "6941516", "num": 42, "title": "황태 무 콩나물국", "cat": "국·찌개", "age": "15개월+", "img": "img/6941516.jpg", "url": "https://www.10000recipe.com/recipe/6941516", "source": "만개의레시피 · 로운이의식단일기", "intro": "불린 황태와 무, 콩나물을 들기름에 볶아 황태 우린 물로 끓인 맑은 국.", "ingredients": [{"label": "재료", "items": ["황태 1주먹", "콩나물 1주먹", "무 3cm", "양파 1/4개", "대파 1/4개", "물 600ml", "들기름 1t"]}, {"label": "양념", "items": ["아기 간장 1t"]}], "steps": ["황태는 물 600ml에 불리고, 건져서 물기를 짜 먹기 좋게 썰어요. 불린 물은 남겨둬요.", "무, 양파, 대파를 썰고 콩나물은 짧게 잘라요.", "냄비에 들기름을 두르고 무를 볶아요.", "무가 어느 정도 익으면 황태를 넣고 함께 볶아요.", "황태 불린 물의 반을 붓고 한 번 끓인 뒤, 콩나물과 양파, 남은 불린 물을 모두 넣고 팔팔 끓여요.", "아기 간장 1t로 간하고 대파를 넣어 한 번 더 끓여요."], "tip": ["황태 불린 물을 육수로 써서 감칠맛이 나요. 버리지 마세요.", "아기 간장 1t로 간을 맞춰요. 어른 국간장은 짜요.", "콩나물은 짧게 잘라 목에 걸리지 않게 하고, 황태 알레르기 확인 후 급여하세요."]}, {"id": "6992209", "num": 43, "title": "맑은 두부 콩나물국", "cat": "국·찌개", "age": "15개월+", "img": "img/6992209.jpg", "url": "https://www.10000recipe.com/recipe/6992209", "source": "만개의레시피 · 아가맘", "intro": "해물육수에 콩나물과 두부를 넣고 국간장으로 담백하게 간한 맑은 콩나물국.", "ingredients": [{"label": "재료", "items": ["콩나물 300g", "물 1L", "해물 육수팩 1팩", "두부 1/2모", "대파 1/3대"]}, {"label": "양념", "items": ["국간장 1T", "다진마늘 0.5T"]}], "steps": ["콩나물은 깨끗이 씻고, 두부는 먹기 좋게 썰고 대파는 송송 썰어요.", "물 1L에 해물육수팩을 넣고 10분간 끓여 육수를 내요.", "육수팩을 건져낸 육수에 콩나물을 넣어요.", "국간장 1T와 다진마늘 0.5T로 간해요.", "두부와 대파를 넣고 5분 정도 더 끓이면 완성."], "tip": ["국간장 1T는 1/2T부터 넣어 맛을 봐요.", "콩나물은 아기가 먹기 좋게 짧게 잘라요.", "대두(두부)·해물 알레르기 확인 후 급여하세요."]}, {"id": "6985938", "num": 44, "title": "들깨 감자국", "cat": "국·찌개", "age": "12개월+", "img": "img/6985938.jpg", "url": "https://www.10000recipe.com/recipe/6985938", "source": "만개의레시피 · 평범한흔남", "intro": "감자와 양파를 육수에 끓여 들깨가루로 구수하게 마무리한 간단한 국.", "ingredients": [{"label": "재료", "items": ["감자 80g", "양파 50g", "들깨가루 1T", "육수 500ml"]}, {"label": "양념", "items": ["아기 간장 1T"]}], "steps": ["감자와 양파는 아기가 먹기 좋게 잘게 썰어요.", "냄비에 육수 500ml를 넣고 끓여요. (다시마 육수도 좋아요)", "육수가 끓으면 감자와 양파를 넣어요.", "양파가 투명해지면 아기 간장 1T와 들깨가루 1T를 넣어요.", "감자가 푹 익을 때까지 끓이면 완성."], "tip": ["아기 간장은 1/2T부터 넣어도 돼요.", "들깨가루는 처음 먹는 아이라면 소량으로 알레르기 확인 후 넣어요.", "감자는 푹 익혀 부드럽게 해요."]}, {"id": "7076414", "num": 45, "title": "닭다리살 닭곰탕", "cat": "국·찌개", "age": "15개월+", "img": "img/7076414.jpg", "url": "https://www.10000recipe.com/recipe/7076414", "source": "만개의레시피 · 희망마이", "intro": "닭다리살을 구워 양파·대파·마늘과 푹 끓여 낸 진한 닭곰탕.", "ingredients": [{"label": "재료", "items": ["닭다리살 350g", "숙주 100g (선택)", "대파 1대", "양파 1대", "통마늘 10알", "물 1500ml", "올리브오일 약간"]}, {"label": "양념", "items": ["맛술 1T", "참치액젓 1T", "소금 약간 (선택)"]}], "steps": ["닭다리살은 우유에 20분 담가 잡내를 빼고 헹군 뒤 물기를 닦아요.", "양파와 대파는 크게 썰고, 마늘은 통째로 준비해요.", "냄비에 올리브오일을 두르고 닭다리살을 껍질면부터 중불로 구워요.", "고기가 어느 정도 익으면 양파, 대파, 통마늘, 맛술 1T를 넣고 볶아요.", "물 1500ml를 넣어 센 불에 끓이다가, 뚜껑을 덮고 중약불로 30분 끓여요.", "푹 익은 양파·대파·마늘은 건져내고 닭고기는 먹기 좋은 크기로 잘라요.", "닭고기와 숙주를 넣고 참치액젓 1T를 넣어 3~5분 더 끓이고, 간이 부족하면 소금으로 맞춰요."], "tip": ["참치액젓 1T·소금은 줄이거나 생략해도 돼요.", "닭다리살 껍질과 힘줄을 제거하면 더 부드러워요.", "닭고기·숙주 알레르기 확인 후 급여하세요."]}, {"id": "7030202", "num": 46, "title": "아기 떡만둣국", "cat": "국·찌개", "age": "15개월+", "img": "img/7030202.jpg", "url": "https://www.10000recipe.com/recipe/7030202", "source": "만개의레시피 · 소담", "intro": "해물육수에 떡과 작은 만두, 채소를 넣고 달걀물을 부은 한 그릇 떡만둣국.", "ingredients": [{"label": "재료", "items": ["떡 1인분", "만두 10개", "해물육수 1L", "양파 1/4개", "대파 1/3대", "달걀 1개", "소고기소보로 (선택)"]}, {"label": "양념", "items": ["국간장 1/2스푼"]}], "steps": ["냉동 떡은 미리 찬물에 불려둬요.", "해물육수를 내고, 양파와 대파는 먹기 좋게 썰어요.", "달걀은 곱게 풀어둬요.", "육수에 떡, 만두, 채소를 넣고 국간장 1/2스푼으로 간해요.", "5분 정도 끓이다가 달걀물을 부어 익히면 완성."], "tip": ["만두는 짜지 않고 크기가 작은 아기용 제품을 골라요.", "국간장은 1/2스푼만 넣고 맛을 봐요.", "밀(만두피·떡)·계란·해물 알레르기 확인 후 급여하고, 떡은 잘게 썰어 목에 걸리지 않게 해요."]}, {"id": "6990251", "num": 47, "title": "무염 소고기 장조림", "cat": "반찬", "age": "12개월+", "img": "img/6990251.jpg", "url": "https://www.10000recipe.com/recipe/6990251", "source": "만개의레시피 · 박소소a", "intro": "간장 없이 소고기를 채수와 사과퓨레에 1시간 졸여 만든 무염 장조림.", "ingredients": [{"label": "재료", "items": ["소고기 50g", "양파 25g", "간마늘 5~10g", "채소육수 150~200ml", "사과퓨레 30~40g"]}], "steps": ["소고기는 끓는 물에 한 번 데쳐내고 데친 물은 버려요. (생고기면 생략 가능)", "냄비에 소고기, 양파, 간마늘, 사과퓨레, 채소육수를 모두 넣어요.", "중불로 끓이다가 거품을 걷어내고, 끓어오르면 약불로 줄여 1시간 정도 졸여요.", "고기가 부드럽게 익었는지 확인한 뒤 불을 꺼요.", "결대로 찢거나 먹기 좋은 크기로 잘라 국물과 함께 보관해요."], "tip": ["간장 없이 사과퓨레 단맛으로 만든 무염 장조림이에요.", "아이의 씹는 힘에 맞춰 결대로 찢거나 잘게 썰어요.", "소고기 알레르기 확인 후 급여하고, 국물과 함께 보관하거나 소분해 냉동해도 좋아요."]}, {"id": "7040038", "num": 48, "title": "팽이버섯전", "cat": "반찬", "age": "12개월+", "img": "img/7040038.jpg", "url": "https://www.10000recipe.com/recipe/7040038", "source": "만개의레시피 · 희망마이", "intro": "잘게 자른 팽이버섯과 애호박·양파를 계란·전분 반죽에 섞어 부친 부드러운 전.", "ingredients": [{"label": "재료", "items": ["팽이버섯 200g", "계란 2개", "애호박 30g", "양파 20g", "전분가루 2T"]}, {"label": "양념", "items": ["간장 0.5T (생략 가능)"]}], "steps": ["팽이버섯은 씻어서 짧고 작게 잘라요.", "애호박과 양파는 잘게 다져요.", "볼에 채소를 담고 계란 2개, 전분가루 2T, 간장 0.5T를 넣어 고루 섞어요.", "팬을 예열해 기름을 두르고 반죽을 먹기 좋은 크기로 올려요.", "앞뒤로 노릇하게 충분히 익혀요."], "tip": ["간장 0.5T는 생략해도 돼요.", "팽이버섯·계란 알레르기 확인 후 급여하고, 속까지 충분히 익혀요.", "게살·쪽파·브로콜리 등 집에 있는 채소를 넣어도 좋아요."]}, {"id": "7012234", "num": 49, "title": "아기 연근조림", "cat": "반찬", "age": "18개월+", "img": "img/7012234.jpg", "url": "https://www.10000recipe.com/recipe/7012234", "source": "만개의레시피 · 쏠라리리", "intro": "식초물에 데친 연근을 간장·조청으로 자작하게 졸인 달짝지근한 반찬.", "ingredients": [{"label": "재료", "items": ["연근 1줄기", "식초 1T", "물 1종이컵", "간장 1~2T", "조청 1~2T", "통깨 약간", "참기름 조금"]}], "steps": ["연근은 씻어 껍질을 벗기고 3~5mm 두께로 썰어 물에 담가요.", "끓는 물에 식초 1T를 넣고 연근을 30분 이상 푹 데친 뒤 헹궈요.", "팬에 기름을 두르고 연근을 볶아요.", "물 1종이컵, 간장 1~2T, 조청 1~2T를 넣고 국물이 거의 사라질 때까지 졸여요.", "통깨를 뿌리고 참기름을 둘러 마무리해요."], "tip": ["어른 간에 익숙하지 않은 아이라면 간장은 1T만 넣어요.", "식초를 넣고 데치면 연근이 갈색으로 변하지 않아요.", "연근은 30분 이상 푹 익혀야 부드러워요. 연근 알레르기 확인 후 급여하세요."]}, {"id": "6998633", "num": 50, "title": "두부 스테이크", "cat": "반찬", "age": "12개월+", "img": "img/6998633.jpg", "url": "https://www.10000recipe.com/recipe/6998633", "source": "만개의레시피 · jangmj83", "intro": "물기를 뺀 두부에 잘게 다진 새우와 야채, 달걀, 전분을 섞어 구운 두부 스테이크.", "ingredients": [{"label": "재료", "items": ["두부 1/2모 (186g)", "새우 3마리", "양파 20g", "브로콜리 20g", "당근 20g", "애호박 20g", "달걀 1알", "전분가루 2.5T"]}], "steps": ["두부는 면포에 싸서 꾹꾹 눌러 물기를 빼요.", "새우는 내장을 빼고, 야채와 함께 차퍼에 넣어 잘게 다져요.", "두부를 으깨 다진 야채·새우, 달걀 1알을 넣어 섞어요.", "전분가루를 넣어 손으로 빚을 수 있는 농도로 반죽해요.", "먹기 좋은 크기로 둥글납작하게 빚어요.", "후라이팬에 기름을 두르고 중약불에서 안까지 노릇하게 구워요. 에어프라이어는 160도에 10분이에요."], "tip": ["두부 물기를 충분히 빼야 반죽이 잘 뭉쳐요.", "전분가루 양은 반죽 수분에 따라 조절해요.", "새우·두부·계란 알레르기 확인 후 급여하세요."]}, {"id": "7010615", "num": 51, "title": "아기 멸치볶음", "cat": "반찬", "age": "15개월+", "img": "img/7010615.jpg", "url": "https://www.10000recipe.com/recipe/7010615", "source": "만개의레시피 · jangmj83", "intro": "잔멸치를 물에 불려 염분을 빼고, 마늘과 올리고당으로 부드럽게 볶은 멸치볶음.", "ingredients": [{"label": "재료", "items": ["잔멸치 1줌", "마늘 1/2T", "아보카도유 1T (또는 식용유)"]}, {"label": "양념", "items": ["올리고당 1/2T", "참기름 1/3T", "통깨 약간"]}], "steps": ["잔멸치를 물에 5분 정도 담가 염분을 빼고 물기를 빼요.", "마른 팬에 멸치를 넣고 수분이 날아가 바삭해질 때까지 볶아요.", "아보카도유 1/2T를 두르고 마늘 1/3T를 넣어 향이 날 때까지 볶아요.", "올리고당 1/2T를 넣어 볶다가 불을 끄고 참기름을 섞어요.", "통깨를 뿌려 마무리해요."], "tip": ["멸치는 물에 5분 담가 염분을 빼고 써요.", "올리고당은 1/2T만 넣어 단맛을 줄였어요.", "멸치·대두(올리고당) 알레르기 확인 후 급여하고, 잘게 부서질 정도로 바삭하게 볶거나 아주 잘게 다져 줘요."]}, {"id": "6985373", "num": 52, "title": "아기 두부 멘보샤", "cat": "반찬", "age": "15개월+", "img": "img/6985373.jpg", "url": "https://www.10000recipe.com/recipe/6985373", "source": "만개의레시피 · 하넨", "intro": "구운 두부 사이에 다진 새우를 넣고 에어프라이어로 구워낸 아기 멘보샤.", "ingredients": [{"label": "재료", "items": ["두부 1/3모", "생 새우살 200g", "케찹 적당량"]}], "steps": ["새우살은 물에 10분 담가 짠기를 빼요.", "두부는 너무 두껍지도 얇지도 않게 썰어 기름 두른 팬에 구워요.", "새우살은 잘게 다져요.", "구운 두부 사이에 다진 새우살을 넣어요.", "에어프라이어 160도에서 6분, 뒤집어서 6분 더 구워요.", "새우가 빨갛게 잘 익었는지 확인한 뒤 케찹을 곁들여요."], "tip": ["새우 알레르기 확인 후 급여하고, 속까지 완전히 익혀요.", "케찹은 나트륨이 있으니 아주 적게 곁들여요.", "두부는 부드럽게 구워야 아기가 먹기 좋아요."]}, {"id": "6990318", "num": 53, "title": "닭안심 스테이크", "cat": "반찬", "age": "15개월+", "img": "img/6990318.jpg", "url": "https://www.10000recipe.com/recipe/6990318", "source": "만개의레시피 · 하넨", "intro": "닭안심을 앞뒤로 노릇하게 구워 간장·올리고당 소스를 입힌 부드러운 스테이크.", "ingredients": [{"label": "재료", "items": ["닭안심 순살 1덩이", "양송이버섯 (선택)"]}, {"label": "양념", "items": ["간장 1스푼", "물 1스푼", "올리고당 1스푼", "다진마늘 1티스푼"]}], "steps": ["닭안심은 힘줄을 제거하고 앞뒤로 노릇하게 구워요.", "간장, 물, 올리고당을 1:1:1로 섞고 다진마늘 1티스푼을 넣어 소스를 만들어요.", "어느 정도 구워진 닭안심에 소스를 부어 앞뒤로 구워요.", "양송이버섯을 함께 구워 곁들여도 좋아요."], "tip": ["간장·올리고당 1스푼씩은 줄여 1/2스푼부터 넣어 맛을 봐요.", "닭안심 힘줄을 제거하면 훨씬 부드러워요.", "닭고기 알레르기 확인 후 급여하고, 속까지 완전히 익혀요."]}, {"id": "7039814", "num": 54, "title": "아기 비빔 쌀국수", "cat": "면·간식", "age": "15개월+", "img": "img/7039814.jpg", "url": "https://www.10000recipe.com/recipe/7039814", "source": "만개의레시피 · 김짱구레시피", "intro": "간장·참기름·마늘 양념에 볶은 채소와 지단을 올린 아기 비빔 쌀국수.", "ingredients": [{"label": "재료", "items": ["쌀국수 1인분", "달걀 1개", "양파 5g", "당근 5g", "애호박 5g"]}, {"label": "양념", "items": ["간장 1스푼", "참기름 1스푼", "다진마늘 0.3스푼", "소금 조금"]}], "steps": ["양파, 당근, 애호박은 채 썰어요.", "팬에 기름을 살짝 두르고 당근, 양파, 애호박을 차례로 볶아요.", "달걀을 풀어 지단을 부쳐 가늘게 썰어요.", "끓는 물에 쌀국수를 푹 삶아요.", "볼에 간장 1스푼, 참기름 1스푼, 다진마늘 0.3스푼을 넣고 면을 비벼요.", "볶은 채소와 지단을 올리면 완성."], "tip": ["소금은 생략해도 돼요. 간장 1스푼은 1/2스푼부터 넣어 봐요.", "쌀국수는 푹 삶아 부드럽게 하고, 길면 가위로 잘라요.", "계란·대두(간장) 알레르기 확인 후 급여하세요."]}, {"id": "7004722", "num": 55, "title": "아기 소고기 잔치국수", "cat": "면·간식", "age": "12개월+", "img": "img/7004722.jpg", "url": "https://www.10000recipe.com/recipe/7004722", "source": "만개의레시피 · 오똑맘", "intro": "채수에 소고기와 애호박·당근을 끓여 육수를 내고 쌀국수를 넣은 아기 잔치국수.", "ingredients": [{"label": "재료", "items": ["소고기 20g", "쌀국수 조금", "채수 150ml", "애호박·당근 조금", "계란 1알"]}, {"label": "양념", "items": ["아기간장 1t"]}], "steps": ["애호박은 껍질을 벗기고 당근과 함께 채 썰어요.", "냄비에 핏물 뺀 소고기, 채소, 채수 150ml를 넣고 끓여요.", "육수가 끓으면 아기간장 1t를 넣어 간해요.", "쌀국수는 삶아 찬물에 헹구고, 면은 반으로 잘라 준비해요.", "달걀 1알을 풀어 얇은 지단을 부쳐 채 썰어요.", "그릇에 면을 담고 육수를 부은 뒤 소고기·채소·지단을 올려요."], "tip": ["쌀국수면은 손가락 한 마디 정도로 잘라 아기가 먹기 좋게 해요.", "아기간장 1t만으로 간을 맞춘 순한 국수예요.", "소고기·계란 알레르기 확인 후 급여하세요."]}, {"id": "6984756", "num": 56, "title": "닭고기 단호박 수제비", "cat": "면·간식", "age": "12개월+", "img": "img/6984756.jpg", "url": "https://www.10000recipe.com/recipe/6984756", "source": "만개의레시피 · 겨미마미", "intro": "쌀가루와 밀가루에 익힌 단호박을 넣어 반죽한 수제비를 닭고기 채소 육수에 끓인 한 그릇.", "ingredients": [{"label": "수제비 반죽", "items": ["밀가루 80g", "쌀가루 100g", "단호박 50g"]}, {"label": "국물", "items": ["감자 80g", "양파 50g", "표고버섯 50g", "닭고기 60g", "달걀 2개", "멸치육수 400ml"]}], "steps": ["쌀가루와 밀가루를 섞고, 전자레인지에 익힌 단호박을 긁어 넣어요.", "손에 묻지 않을 정도로 반죽하고, 3등분해 소분해요.", "냄비에 멸치육수 400ml를 넣고 잘게 다진 닭고기를 익혀요.", "양파, 감자, 표고버섯을 먹기 좋게 썰어 넣고 끓여요.", "반죽을 아기 한입 크기보다 작게 떼어 넣고 푹 익혀요.", "알끈을 제거해 체에 거른 달걀물을 둘러 완성해요. 물이 부족하면 조금씩 더 넣어요."], "tip": ["돌아기라 멸치육수 외에 간을 더 하지 않아요.", "밀가루(글루텐) 알레르기가 있으면 밀가루를 빼고 쌀가루만으로 만들어 보세요.", "닭고기·계란·버섯 알레르기 확인 후 급여하고, 수제비는 작게 떼어 목에 걸리지 않게 해요."]}, {"id": "6998458", "num": 57, "title": "딸기 요거트빵", "cat": "면·간식", "age": "12개월+", "img": "img/6998458.jpg", "url": "https://www.10000recipe.com/recipe/6998458", "source": "만개의레시피 · jangmj83", "intro": "딸기와 딸기 요거트, 오트밀을 섞어 머핀틀에 구운 상큼한 돌아기 간식빵.", "ingredients": [{"label": "재료", "items": ["딸기 3알", "딸기맛 요거트 85g", "밀가루 2T", "오트밀 2T", "계란 1알"]}], "steps": ["볼에 요거트 85g과 계란 1알을 넣고 골고루 저어요.", "밀가루 2T와 오트밀 2T를 넣어 섞어요.", "딸기 2알을 잘게 잘라 반죽에 섞어요.", "머핀틀에 반죽을 담고 남은 딸기 1알을 잘라 위에 올려요.", "에어프라이어 160도에서 10~15분 구워요."], "tip": ["밀가루 대신 쌀가루, 오트밀 대신 밀가루로 바꿔도 돼요.", "우유(요거트)·계란·밀가루 알레르기 확인 후 급여하세요.", "에어프라이어 사양에 따라 시간을 10~15분 사이에서 조절해요."]}, {"id": "6998552", "num": 58, "title": "고구마 사과파이", "cat": "면·간식", "age": "12개월+", "img": "img/6998552.jpg", "url": "https://www.10000recipe.com/recipe/6998552", "source": "만개의레시피 · jangmj83", "intro": "구운 고구마 반죽에 우유에 졸인 사과·바나나 필링을 넣어 구운 아기 파이.", "ingredients": [{"label": "고구마 반죽", "items": ["고구마 약 650g (껍질 벗겨 으깬 양)", "계란 1알", "밀가루 2T", "무염버터 7g"]}, {"label": "사과 필링", "items": ["사과 1/2개", "바나나 1/2개", "우유 또는 분유 125ml"]}], "steps": ["구운 고구마는 껍질을 벗기고, 사과와 바나나는 잘게 다져요.", "웍에 우유 125ml와 사과, 바나나를 넣고 우유가 졸아들 때까지 졸여 필링을 만들어요.", "고구마를 으깨 달걀 1알, 밀가루 2T, 녹인 무염버터를 넣어 반죽해요.", "머핀틀 아래에 고구마 반죽을 깔고 필링을 얹은 뒤 반죽을 덮어요.", "포크로 파이 모양을 내고, 에어프라이어 160도에서 15분 구워요."], "tip": ["분유를 먹는 아기는 분유 2스푼을 물에 풀어 졸여요.", "우유·계란·밀가루·버터 알레르기 확인 후 급여하세요.", "사과 필링은 아기가 먹을 수 있는 입자 크기로 잘게 다져요."]}, {"id": "6998098", "num": 59, "title": "귤젤리", "cat": "면·간식", "age": "12개월+", "img": "img/6998098.jpg", "url": "https://www.10000recipe.com/recipe/6998098", "source": "만개의레시피 · jangmj83", "intro": "귤즙 100ml에 한천가루만 넣고 굳힌, 상큼달콤한 무설탕 귤젤리.", "ingredients": [{"label": "재료", "items": ["귤 3개", "한천가루 2g"]}], "steps": ["귤 2개는 껍질을 벗겨 과즙 100ml를 짜요.", "귤 1개는 속껍질까지 벗겨 잘게 잘라요.", "귤즙에 한천가루 2g을 미리 섞어둬요. (뜨거운 물에 바로 넣으면 뭉쳐요)", "냄비에 귤즙을 부어 팔팔 끓어오르면 불을 끄고 그릇에 담아요.", "잘라둔 귤 조각을 넣고 냉장고에서 30분 굳혀요."], "tip": ["한천가루는 귤즙에 미리 섞어야 잘 풀려요.", "설탕을 넣지 않아 귤의 단맛만으로 만들어요.", "귤 알레르기 확인 후 급여하고, 젤리는 한입 크기로 잘라 목에 걸리지 않게 해요."]}, {"id": "7001088", "num": 60, "title": "고구마 맛탕", "cat": "면·간식", "age": "15개월+", "img": "img/7001088.jpg", "url": "https://www.10000recipe.com/recipe/7001088", "source": "만개의레시피 · 요리는가슴이시킨다", "intro": "고구마를 튀기듯 노릇하게 볶아 자일로스 설탕과 아가베 시럽으로 덜 달게 버무린 맛탕.", "ingredients": [{"label": "재료", "items": ["고구마 1개", "물 100ml", "식용유 넉넉히", "검은깨 톡톡"]}, {"label": "양념", "items": ["자일로스 설탕 1T", "아가베 시럽 1T"]}], "steps": ["고구마는 아이가 먹기 좋은 크기로 썰어 20~30분 물에 담가요.", "헹궈서 체에 받쳐 물기를 빼요.", "팬에 기름을 넉넉히 두르고 고구마를 튀기듯 볶아요.", "고구마가 노릇해지면 잠시 덜어내고, 팬에 물 100ml와 자일로스 설탕, 아가베 시럽을 넣어 살짝 끓여요.", "고구마를 다시 넣어 소스가 고루 묻도록 볶고, 검은깨를 뿌려 마무리해요."], "tip": ["자일로스 설탕·아가베 시럽은 1T씩만 넣어 덜 달게 만들었어요. 더 줄여도 돼요.", "고구마는 20~30분 물에 담가 전분을 빼요.", "검은깨 알레르기 확인 후 뿌리고, 한입 크기로 잘라 목에 걸리지 않게 해요."]}];
+
+const state = {
+  status: 'all',
+  cat: '',
+  q: '',
+  sort: 'asc',
+  openId: null
+};
+
+const BASE_COUNT = RECIPES.length; // 기본 레시피 60개
+let customCache = [];
+
+function loadCustomRecipes() {
+  const list = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || !k.startsWith('custom_')) continue;
+      try {
+        const obj = JSON.parse(localStorage.getItem(k) || 'null');
+        if (!obj || typeof obj !== 'object') continue;
+        if (!obj.id || !obj.title) continue;
+        obj.isCustom = true;
+        list.push(obj);
+      } catch (e) {}
+    }
+  } catch (e) {}
+  list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  list.forEach((r, idx) => { r.num = BASE_COUNT + idx + 1; });
+  return list;
+}
+
+function refreshCustom() {
+  customCache = loadCustomRecipes();
+}
+
+function getAllRecipes() {
+  return RECIPES.concat(customCache);
+}
+
+function isDone(id) {
+  return localStorage.getItem('done_' + id) === '1';
+}
+
+function toggleDone(id) {
+  const key = 'done_' + id;
+  if (isDone(id)) {
+    localStorage.removeItem(key);
+  } else {
+    localStorage.setItem(key, '1');
+  }
+  render();
+  if (state.openId === id) {
+    updateSheetToggle(id);
+  }
+}
+
+function countDone() {
+  let n = 0;
+  for (const r of getAllRecipes()) if (isDone(r.id)) n++;
+  return n;
+}
+
+function esc(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function safeUrl(u) {
+  if (!u) return '';
+  try {
+    const url = new URL(u);
+    return (url.protocol === 'http:' || url.protocol === 'https:') ? url.href : '';
+  } catch (e) { return ''; }
+}
+
+function recipeHay(r) {
+  const ing = Array.isArray(r.ingredients)
+    ? r.ingredients.map(g => ((g && g.items) || []).join(' ')).join(' ')
+    : (r.ingredients ? String(r.ingredients) : '');
+  return [r.title, r.cat, r.age, r.intro || '', ing].join(' ').toLowerCase();
+}
+
+function getFiltered() {
+  const q = state.q.trim().toLowerCase();
+  let list = getAllRecipes().filter(r => {
+    if (state.status === 'todo' && isDone(r.id)) return false;
+    if (state.status === 'done' && !isDone(r.id)) return false;
+    if (state.cat && r.cat !== state.cat) return false;
+    if (q && !recipeHay(r).includes(q)) return false;
+    return true;
+  });
+  list.sort((a, b) => state.sort === 'asc' ? a.num - b.num : b.num - a.num);
+  return list;
+}
+
+function updateStats() {
+  const all = getAllRecipes();
+  const total = all.length;
+  const done = countDone();
+  document.getElementById('statNum').innerHTML = `${done} <span>/ ${total}</span>`;
+  document.getElementById('progressFill').style.width = `${total ? Math.round(done / total * 100) : 0}%`;
+  const chips = document.querySelectorAll('#statusChips .chip[data-status]');
+  chips.forEach(c => {
+    const st = c.dataset.status;
+    if (st === 'all') c.textContent = `전체 ${total}`;
+    if (st === 'todo') c.textContent = `안 해봄 ${total - done}`;
+    if (st === 'done') c.textContent = `해봄 X ${done}`;
+  });
+  const sub = document.getElementById('subtitle');
+  if (sub) {
+    const added = total - BASE_COUNT;
+    sub.textContent = `12~24개월 · 만개의레시피 레시피 ${total}개` + (added > 0 ? ` (직접 추가 ${added}개 포함)` : '');
+  }
+}
+
+function mediaHtml(r) {
+  if (r.img) return `<img src="${esc(r.img)}" alt="${esc(r.title)}" loading="lazy">`;
+  return `<div class="tile-ph"><span class="tile-ph-cat">${esc(r.cat)}</span><span class="tile-ph-title">${esc(r.title)}</span></div>`;
+}
+
+function render() {
+  refreshCustom();
+  updateStats();
+  const grid = document.getElementById('grid');
+  const list = getFiltered();
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty">조건에 맞는 레시피가 없어요.</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(r => {
+    const done = isDone(r.id);
+    return `<article class="tile${done ? ' done' : ''}" data-id="${esc(r.id)}">
+      <div class="tile-media" data-open="${esc(r.id)}">
+        ${mediaHtml(r)}
+        <span class="num-badge">#${r.num}</span>
+        <div class="x-overlay" aria-hidden="true">
+          <svg viewBox="0 0 100 100">
+            <line x1="16" y1="16" x2="84" y2="84" stroke="var(--red)" stroke-width="14" stroke-linecap="round"/>
+            <line x1="84" y1="16" x2="16" y2="84" stroke="var(--red)" stroke-width="14" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <button class="x-btn" type="button" data-toggle="${esc(r.id)}" aria-label="${esc(r.title)} X 표시 토글">
+        <span class="x-btn-dot">${done ? '✕' : '✓'}</span>
+      </button>
+      <div class="tile-info" data-open="${esc(r.id)}">
+        <div class="tile-title">${esc(r.title)}</div>
+        <div class="tile-cat">${esc(r.cat)} · ${esc(r.age)}</div>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+function updateSheetToggle(id) {
+  const btn = document.getElementById('sheetDoneBtn');
+  if (!btn) return;
+  const done = isDone(id);
+  btn.classList.toggle('is-done', done);
+  btn.textContent = done ? '✕ 해봄 표시됨 (취소)' : '해봤어요 · X 표시하기';
+}
+
+function openSheet(id) {
+  const r = getAllRecipes().find(x => x.id === id);
+  if (!r) return;
+  state.openId = id;
+  document.getElementById('sheetMeta').textContent = `#${r.num} · ${r.cat} · ${r.age}`;
+  const done = isDone(id);
+  const groups = Array.isArray(r.ingredients) ? r.ingredients : [];
+  const ingHtml = groups.length ? groups.map(g => `
+    <div class="ing-group-label">${esc(g.label || '재료')}</div>
+    <ul class="ing-list">${((g && g.items) || []).map(it => `<li>${esc(it)}</li>`).join('')}</ul>
+  `).join('') : `<div class="source-line">등록된 재료가 없어요.</div>`;
+  const stepsArr = Array.isArray(r.steps) ? r.steps : [];
+  const stepsHtml = stepsArr.length ? stepsArr.map(s => `<li class="step-item">${esc(s)}</li>`).join('') : `<li class="step-item">등록된 조리 순서가 없어요.</li>`;
+  const tipArr = Array.isArray(r.tip) ? r.tip : [];
+  const tipHtml = tipArr.length ? tipArr.map(t => `<li>${esc(t)}</li>`).join('') : `<li>직접 넣은 레시피예요. 간과 식감은 아이 월령에 맞춰 살펴 급여하세요.</li>`;
+  const url = safeUrl(r.url);
+  const heroHtml = r.img
+    ? `<img class="sheet-hero" src="${esc(r.img)}" alt="${esc(r.title)}">`
+    : `<div class="sheet-hero sheet-hero-ph"><span class="tile-ph-cat">${esc(r.cat)}</span><span class="tile-ph-title">${esc(r.title)}</span></div>`;
+  const customHtml = r.isCustom ? `<div class="custom-actions" id="customActions"></div>` : '';
+  const sourceHtml = r.isCustom
+    ? (url ? `직접 추가한 레시피 · <a href="${esc(url)}" target="_blank" rel="noopener">원본 링크</a>` : '직접 추가한 레시피')
+    : `${esc(r.source || '만개의레시피')} · <a href="${esc(url)}" target="_blank" rel="noopener">10000recipe.com/recipe/${esc(r.id)}</a>`;
+  document.getElementById('sheetBody').innerHTML = `
+    ${heroHtml}
+    <div class="sheet-badges">
+      <span class="age-pill">${esc(r.age)}</span>
+      <span class="sheet-cat">${esc(r.cat)}</span>
+    </div>
+    <h2 class="sheet-title">${esc(r.title)}</h2>
+    ${r.intro ? `<p class="sheet-intro">${esc(r.intro)}</p>` : ''}
+    <div class="sheet-actions">
+      <button id="sheetDoneBtn" class="done-toggle${done ? ' is-done' : ''}" type="button">${done ? '✕ 해봄 표시됨 (취소)' : '해봤어요 · X 표시하기'}</button>
+      ${url ? `<a class="source-link" href="${esc(url)}" target="_blank" rel="noopener">원본 레시피 보기</a>` : ''}
+    </div>
+    ${customHtml}
+    <div class="guide-box">
+      <div class="guide-title">12개월 이상 유아식 기준</div>
+      <ul class="tip-list">${tipHtml}</ul>
+      <div class="guide-foot">간은 어른의 1/3 이하로 · 재료는 아이가 먹기 좋은 크기로 · 꿀은 12개월 미만 금지 · 새 재료는 알레르기 확인 후</div>
+    </div>
+    <div class="sec">
+      <h3>재료</h3>
+      ${ingHtml}
+    </div>
+    <div class="sec">
+      <h3>만드는 법</h3>
+      <ol class="step-list">${stepsHtml}</ol>
+    </div>
+    <div class="sec">
+      <h3>출처</h3>
+      <div class="source-line">${sourceHtml}</div>
+    </div>
+  `;
+  document.getElementById('sheetDoneBtn').addEventListener('click', () => toggleDone(id));
+  if (r.isCustom) renderCustomActions(id);
+  document.getElementById('backdrop').classList.add('open');
+  document.getElementById('sheet').classList.add('open');
+  document.getElementById('sheet').setAttribute('aria-hidden', 'false');
+  document.getElementById('sheetBody').scrollTop = 0;
+}
+
+function renderCustomActions(id) {
+  const box = document.getElementById('customActions');
+  if (!box) return;
+  box.innerHTML = `
+    <button class="custom-btn" type="button" id="editRecipeBtn">수정</button>
+    <button class="custom-btn danger" type="button" id="deleteRecipeBtn">삭제</button>`;
+  document.getElementById('editRecipeBtn').addEventListener('click', () => openEditor(id));
+  document.getElementById('deleteRecipeBtn').addEventListener('click', () => showDeleteConfirm(id));
+}
+
+function showDeleteConfirm(id) {
+  const box = document.getElementById('customActions');
+  if (!box) return;
+  box.innerHTML = `
+    <div class="delete-confirm">
+      <span>이 레시피를 삭제할까요?</span>
+      <button class="custom-btn danger" type="button" id="deleteYes">삭제</button>
+      <button class="custom-btn" type="button" id="deleteNo">취소</button>
+    </div>`;
+  document.getElementById('deleteNo').addEventListener('click', () => renderCustomActions(id));
+  document.getElementById('deleteYes').addEventListener('click', () => deleteCustomRecipe(id));
+}
+
+function deleteCustomRecipe(id) {
+  try {
+    localStorage.removeItem('custom_' + id);
+    localStorage.removeItem('done_' + id);
+  } catch (e) {}
+  refreshCustom();
+  if (state.openId === id) closeSheet();
+  render();
+}
+
+function closeSheet() {
+  state.openId = null;
+  document.getElementById('backdrop').classList.remove('open');
+  document.getElementById('sheet').classList.remove('open');
+  document.getElementById('sheet').setAttribute('aria-hidden', 'true');
+}
+
+/* ---------- 직접 추가 / 수정 에디터 ---------- */
+let editorState = { id: null, img: '' };
+
+function openEditor(id) {
+  const editing = id ? getAllRecipes().find(x => x.id === id) : null;
+  editorState = { id: editing ? editing.id : null, img: editing && editing.img ? editing.img : '' };
+  document.getElementById('editorMeta').textContent = editing ? '레시피 수정' : '레시피 추가';
+  document.getElementById('fTitle').value = editing ? editing.title : '';
+  const catSel = document.getElementById('fCat');
+  catSel.value = editing ? editing.cat : (state.cat || '밥·덮밥');
+  if (!catSel.value) catSel.value = '밥·덮밥';
+  const ageSel = document.getElementById('fAge');
+  ageSel.value = editing ? editing.age : '12개월+';
+  if (!ageSel.value) ageSel.value = '12개월+';
+  document.getElementById('fIntro').value = editing ? (editing.intro || '') : '';
+  const ingLines = editing && Array.isArray(editing.ingredients)
+    ? editing.ingredients.reduce((acc, g) => acc.concat((g && g.items) || []), [])
+    : [];
+  document.getElementById('fIngredients').value = ingLines.join('\n');
+  document.getElementById('fSteps').value = editing && Array.isArray(editing.steps) ? editing.steps.join('\n') : '';
+  document.getElementById('fTip').value = editing && Array.isArray(editing.tip) ? editing.tip.join('\n') : '';
+  document.getElementById('fUrl').value = editing && editing.url ? editing.url : '';
+  document.getElementById('fPhoto').value = '';
+  document.getElementById('editorError').textContent = '';
+  updatePhotoPreview();
+  document.getElementById('editorBackdrop').classList.add('open');
+  document.getElementById('editorSheet').classList.add('open');
+  document.getElementById('editorSheet').setAttribute('aria-hidden', 'false');
+  const body = document.querySelector('#editorSheet .sheet-body');
+  if (body) body.scrollTop = 0;
+}
+
+function closeEditor() {
+  document.getElementById('editorBackdrop').classList.remove('open');
+  document.getElementById('editorSheet').classList.remove('open');
+  document.getElementById('editorSheet').setAttribute('aria-hidden', 'true');
+  editorState = { id: null, img: '' };
+}
+
+function updatePhotoPreview() {
+  const prev = document.getElementById('photoPrev');
+  const clear = document.getElementById('photoClear');
+  if (editorState.img) {
+    prev.src = editorState.img;
+    prev.classList.add('has');
+    clear.classList.add('has');
+  } else {
+    prev.removeAttribute('src');
+    prev.classList.remove('has');
+    clear.classList.remove('has');
+  }
+}
+
+function compressImage(file, cb) {
+  const reader = new FileReader();
+  reader.onerror = () => cb(null);
+  reader.onload = () => {
+    const img = new Image();
+    img.onerror = () => cb(null);
+    img.onload = () => {
+      try {
+        const MAX = 700;
+        let w = img.naturalWidth || img.width;
+        let h = img.naturalHeight || img.height;
+        if (!w || !h) { cb(null); return; }
+        const scale = Math.min(1, MAX / Math.max(w, h));
+        w = Math.round(w * scale);
+        h = Math.round(h * scale);
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        cb(canvas.toDataURL('image/jpeg', 0.73));
+      } catch (err) { cb(null); }
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+document.getElementById('fPhoto').addEventListener('change', e => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  compressImage(file, dataUrl => {
+    if (!dataUrl) {
+      document.getElementById('editorError').textContent = '사진을 불러오지 못했어요. 다른 사진으로 해보세요.';
+      return;
+    }
+    editorState.img = dataUrl;
+    updatePhotoPreview();
+    document.getElementById('editorError').textContent = '';
+  });
+});
+
+document.getElementById('photoClear').addEventListener('click', () => {
+  editorState.img = '';
+  document.getElementById('fPhoto').value = '';
+  updatePhotoPreview();
+});
+
+document.getElementById('recipeForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const err = document.getElementById('editorError');
+  const title = document.getElementById('fTitle').value.trim();
+  if (!title) {
+    err.textContent = '메뉴 이름을 넣어 주세요.';
+    document.getElementById('fTitle').focus();
+    return;
+  }
+  const cat = document.getElementById('fCat').value || '밥·덮밥';
+  const age = document.getElementById('fAge').value || '12개월+';
+  const intro = document.getElementById('fIntro').value.trim();
+  const ings = document.getElementById('fIngredients').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  const steps = document.getElementById('fSteps').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  const tips = document.getElementById('fTip').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  let url = document.getElementById('fUrl').value.trim();
+  if (url) {
+    if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+    if (!safeUrl(url)) {
+      err.textContent = '원본 링크가 올바른 주소가 아니에요.';
+      return;
+    }
+  }
+  const now = Date.now();
+  const existing = editorState.id ? customCache.find(r => r.id === editorState.id) : null;
+  const id = existing ? existing.id : ('u' + now.toString(36) + Math.floor(Math.random() * 1296).toString(36));
+  const recipe = {
+    id: id,
+    title: title,
+    cat: cat,
+    age: age,
+    img: editorState.img || '',
+    url: url || '',
+    source: '직접 추가',
+    intro: intro,
+    ingredients: ings.length ? [{ label: '재료', items: ings }] : [],
+    steps: steps,
+    tip: tips,
+    isCustom: true,
+    createdAt: existing ? (existing.createdAt || now) : now,
+    updatedAt: now
+  };
+  try {
+    localStorage.setItem('custom_' + id, JSON.stringify(recipe));
+  } catch (e2) {
+    err.textContent = '저장 공간이 부족해 저장하지 못했어요. 사진을 빼거나 다시 시도해 주세요.';
+    return;
+  }
+  closeEditor();
+  refreshCustom();
+  render();
+  openSheet(id);
+});
+
+document.getElementById('grid').addEventListener('click', e => {
+  const tbtn = e.target.closest('[data-toggle]');
+  if (tbtn) {
+    e.stopPropagation();
+    toggleDone(tbtn.dataset.toggle);
+    return;
+  }
+  const opener = e.target.closest('[data-open]');
+  if (opener) openSheet(opener.dataset.open);
+});
+
+document.getElementById('statusChips').addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if (!chip) return;
+  if (chip.dataset.status) {
+    state.status = chip.dataset.status;
+    document.querySelectorAll('#statusChips .chip[data-status]').forEach(c => {
+      c.classList.remove('active', 'red-active');
+    });
+    chip.classList.add(state.status === 'done' ? 'red-active' : 'active');
+  } else if (chip.dataset.cat) {
+    const val = chip.dataset.cat;
+    state.cat = state.cat === val ? '' : val;
+    document.querySelectorAll('#statusChips .chip[data-cat]').forEach(c => {
+      c.classList.toggle('active', c.dataset.cat === state.cat);
+    });
+  }
+  render();
+});
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  state.q = e.target.value;
+  render();
+});
+
+document.getElementById('sortBtn').addEventListener('click', e => {
+  state.sort = state.sort === 'asc' ? 'desc' : 'asc';
+  e.target.textContent = state.sort === 'asc' ? '추천순' : '역순';
+  render();
+});
+
+document.getElementById('addBtn').addEventListener('click', () => openEditor(null));
+document.getElementById('editorBackdrop').addEventListener('click', closeEditor);
+document.getElementById('editorClose').addEventListener('click', closeEditor);
+document.getElementById('editorCancel').addEventListener('click', closeEditor);
+
+document.getElementById('backdrop').addEventListener('click', closeSheet);
+document.getElementById('sheetClose').addEventListener('click', closeSheet);
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (document.getElementById('editorSheet').classList.contains('open')) { closeEditor(); return; }
+  if (state.openId) closeSheet();
+});
+
+const BABY_NAME_KEY = 'baby_name';
+const titleBtn = document.getElementById('titleBtn');
+const nameEditor = document.getElementById('nameEditor');
+const nameInput = document.getElementById('nameInput');
+
+function getBabyName() {
+  try { return (localStorage.getItem(BABY_NAME_KEY) || '').trim(); } catch (e) { return ''; }
+}
+
+function applyBabyName() {
+  const name = getBabyName();
+  const title = name ? name + ' 유아식' : '우진이 유아식';
+  document.getElementById('appTitle').textContent = title;
+  document.title = title;
+}
+
+titleBtn.addEventListener('click', () => {
+  const opening = nameEditor.hidden;
+  nameEditor.hidden = !opening;
+  titleBtn.setAttribute('aria-expanded', String(opening));
+  if (opening) {
+    nameInput.value = getBabyName();
+    nameInput.focus();
+  }
+});
+
+nameEditor.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = nameInput.value.trim();
+  if (name) {
+    localStorage.setItem(BABY_NAME_KEY, name);
+  } else {
+    localStorage.removeItem(BABY_NAME_KEY);
+  }
+  applyBabyName();
+  nameEditor.hidden = true;
+  titleBtn.setAttribute('aria-expanded', 'false');
+});
+
+document.getElementById('nameReset').addEventListener('click', () => {
+  localStorage.removeItem(BABY_NAME_KEY);
+  nameInput.value = '';
+  applyBabyName();
+  nameEditor.hidden = true;
+  titleBtn.setAttribute('aria-expanded', 'false');
+});
+
+applyBabyName();
+render();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "우진이 유아식",
+  "short_name": "우진이 유아식",
+  "description": "12~24개월 아기를 위한 검증된 유아식 레시피 60개 · 해봄 X 표시 · 직접 레시피 추가",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FBF7F2",
+  "theme_color": "#FBF7F2",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
